@@ -161,3 +161,20 @@ dialog::backdrop { background: #000c }
   :root { scroll-behavior: auto }
   *, *::before, *::after { transition-duration: .01ms !important }
 }
+
+.swarm-intro { position: fixed; inset: 0; z-index: 20; contain: strict; }
+.swarm-intro canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+.swarm-progress { position: absolute; inset: 0 0 auto; height: 3px; background: #5e2832; pointer-events: none; }
+.swarm-progress i { display: block; width: 100%; height: 100%; background: #ff6476; transform: scaleX(0); transform-origin: left; }
+.swarm-controls { position: absolute; inset: auto var(--pad) max(18px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; gap: 12px; align-items: center; pointer-events: none; }
+.swarm-controls span, .swarm-controls button { display: inline-flex; gap: 8px; align-items: center; padding: 0 12px; min-height: 44px; border: 1px solid #6f4249; background: #120e11; color: #f2efeb; font-size: .75rem; font-weight: 800; }
+.swarm-controls span i { width: 7px; height: 7px; border-radius: 50%; background: #ff6476; }
+.swarm-controls button { pointer-events: auto; }
+.swarm-controls button:hover { border-color: #ff6476; }
+@media (max-width: 370px) {
+  .swarm-controls { gap: 6px; }
+  .swarm-controls span, .swarm-controls button { padding: 0 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swarm-intro { display: none; }
+}

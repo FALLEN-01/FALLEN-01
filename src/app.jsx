@@ -1,9 +1,10 @@
-import { StrictMode, useEffect, useRef, useState } from 'react'
+import { StrictMode, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { AnimatePresence, motion as Motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Download, Menu, Minus, Pause, Play, Plus, Search, X } from 'lucide-react'
 import projects from './data/projects.json'
 import brands from './data/brands.json'
+import SwarmIntro from './swarm.jsx'
 import './styles.css'
 
 const experience = [
@@ -59,6 +60,9 @@ const media = {
   awards: [], // entries: { title: '', event: '', year: '' }
 }
 
+// Enable these when their content is ready to publish.
+const sectionVisibility = { recognition: false, breakdown: false, reel: false }
+
 const nav = [['work', 'Work'], ['about', 'About'], ['experience', 'Experience'], ['contact', 'Contact']]
 const categories = ['All', ...new Set(projects.map(project => project.category))]
 const ease = [0.22, 1, 0.36, 1]
@@ -111,6 +115,8 @@ function App() {
   const [expandedRole, setExpandedRole] = useState(0)
   const hero = useRef(null)
   const motionOn = motionRequested && !reduced
+  const [swarmPending, setSwarmPending] = useState(() => Boolean(motionOn))
+  const finishSwarm = useCallback(() => setSwarmPending(false), [])
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 30 })
   const { scrollYProgress: heroProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] })
@@ -134,12 +140,13 @@ function App() {
   )
 
   return <>
+    {swarmPending && motionOn && <SwarmIntro onFinish={finishSwarm} />}
     <Motion.div className="reading-progress" aria-hidden="true" style={{ scaleX: motionOn ? progress : scrollYProgress }} />
     <header className="site-header">
       <a href="#home" className="wordmark" onClick={() => setMenu(false)}>JEFFIN BASIL<span>.</span></a>
       <nav className="desktop-nav" aria-label="Main navigation">{nav.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}</nav>
       <div className="header-actions">
-        <button className="motion-toggle" type="button" aria-pressed={motionOn} aria-label="Motion" disabled={Boolean(reduced)} onClick={() => setMotionRequested(value => !value)}>{motionOn ? <Pause size={14} /> : <Play size={14} />}<span>Motion {motionOn ? 'on' : 'off'}</span></button>
+        <button className="motion-toggle" type="button" aria-pressed={motionOn} aria-label="Motion" disabled={Boolean(reduced)} onClick={() => { finishSwarm(); setMotionRequested(value => !value) }}>{motionOn ? <Pause size={14} /> : <Play size={14} />}<span>Motion {motionOn ? 'on' : 'off'}</span></button>
         <a href="#contact" className="header-contact">Let’s talk <ArrowUpRight size={16} /></a>
         <button className="menu-toggle icon-button" type="button" aria-label={menu ? 'Close menu' : 'Open menu'} aria-controls="mobile-nav" aria-expanded={menu} onClick={() => setMenu(value => !value)}>{menu ? <X /> : <Menu />}</button>
       </div>
@@ -191,21 +198,21 @@ function App() {
         {brands.length ? <ul>{brands.map(brand => <li key={brand.name}><img src={brand.image} alt={brand.name} /></li>)}</ul> : <span className="placeholder-label">Logos coming soon</span>}
       </div>
 
-      <section id="recognition" className="section" aria-labelledby="recognition-title">
+      {sectionVisibility.recognition && <section id="recognition" className="section" aria-labelledby="recognition-title">
         <Reveal enabled={motionOn}><div className="recognition">
           <SectionHeading id="recognition-title" label="Recognition" title="AWARDS" />
           {media.awards.length ? <ul className="awards-list">{media.awards.map(award => <li key={award.title + award.year}><strong>{award.title}</strong><span>{award.event} · {award.year}</span></li>)}</ul> : <p className="placeholder-label">Awards and recognition coming soon</p>}
         </div></Reveal>
-      </section>
+      </section>}
 
-      <section id="breakdown" className="section" aria-labelledby="breakdown-title">
+      {sectionVisibility.breakdown && <section id="breakdown" className="section" aria-labelledby="breakdown-title">
         <Reveal enabled={motionOn}><SectionHeading id="breakdown-title" label="Behind the work" title="BREAKDOWN" />
           {media.breakdownBefore && media.breakdownAfter ? <div className="breakdown">
             <div className="comparison" style={{ '--split': comparison + '%' }}><img src={media.breakdownAfter} alt="After" /><img src={media.breakdownBefore} alt="Before" /></div>
             <label>Before / After <input type="range" min="0" max="100" value={comparison} onChange={event => setComparison(Number(event.target.value))} /></label>
           </div> : <div className="breakdown placeholder-frame"><span className="placeholder-label">Before and after media coming soon</span></div>}
         </Reveal>
-      </section>
+      </section>}
 
       <section id="about" className="section" aria-labelledby="about-title">
         <Reveal enabled={motionOn}>
@@ -231,7 +238,7 @@ function App() {
 
       <section id="contact" className="section" aria-labelledby="contact-title">
         <Reveal enabled={motionOn}><SectionHeading id="contact-title" label="Contact" title="LET’S TALK" />
-          <div className="reel-card">{media.reel ? <video src={media.reel} controls playsInline preload="metadata" aria-label="Showreel" /> : <div className="placeholder-frame"><Play size={22} /><span className="placeholder-label">Showreel coming soon</span></div>}</div>
+          {sectionVisibility.reel && <div className="reel-card">{media.reel ? <video src={media.reel} controls playsInline preload="metadata" aria-label="Showreel" /> : <div className="placeholder-frame"><Play size={22} /><span className="placeholder-label">Showreel coming soon</span></div>}</div>}
           <div className="contact-grid">{contacts.map(([label, text, url]) => <a href={url} key={label} target={url.startsWith('https:') ? '_blank' : undefined} rel={url.startsWith('https:') ? 'noopener noreferrer' : undefined}><span><small>{label}</small>{text}</span><ArrowUpRight size={18} /></a>)}</div>
         </Reveal>
       </section>
