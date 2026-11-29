@@ -189,11 +189,14 @@ function App() {
               initial={animatePage ? { opacity: 0, y: 20 } : false} animate={{ opacity: 1, y: 0 }} exit={animatePage ? { opacity: 0 } : undefined} transition={{ duration: animatePage ? 0.35 : 0, ease }}>
               <button type="button" onClick={() => setProject(item)} aria-label={'View ' + item.title}>
                 <div className="project-cover" data-category={item.category} data-has-cover={Boolean(cover)}>
-                    {cover && <img src={cover} alt="" loading="lazy" decoding="async" />}
-                    <span className="eyebrow">{item.category} / {item.year}</span>
-                    <span className="project-headline">{item.headline}</span>
-                    <span className="project-arrow"><ArrowUpRight size={21} /></span>
-                  </div>
+                  {cover && <>
+                    <img src={cover} alt="" loading="lazy" decoding="async" />
+                    <span className="project-cover-scrim" aria-hidden="true" />
+                  </>}
+                  <span className="eyebrow">{item.category} / {item.year}</span>
+                  <span className="project-headline">{item.headline}</span>
+                  <span className="project-arrow"><ArrowUpRight size={21} /></span>
+                </div>
                 <div className="project-caption"><span className="display">{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.stack.join(' · ')}</p></div></div>
               </button>
             </Motion.article>
