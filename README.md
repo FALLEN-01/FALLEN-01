@@ -4,6 +4,8 @@
 
 <p align="center">I build local AI tools, web apps, and the occasional browser game.</p>
 
+<p align="center"><img src="Asset/img/profile/crimson-sweep.gif" alt="" width="220" height="16"></p>
+
 <p align="center">
   <a href="https://fallen-01.vercel.app"><strong>Portfolio</strong></a> ·
   <a href="https://linkedin.com/in/jeffin-basil">LinkedIn</a> ·
