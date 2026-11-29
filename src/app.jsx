@@ -115,10 +115,10 @@ function App() {
   const [comparison, setComparison] = useState(50)
   const [expandedRole, setExpandedRole] = useState(0)
   const hero = useRef(null)
-  const main = useRef(null)
   const motionOn = motionRequested && !reduced
   const [swarmPending, setSwarmPending] = useState(() => Boolean(motionOn))
   const finishSwarm = useCallback(() => setSwarmPending(false), [])
+  const animatePage = motionOn && !swarmPending
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 30 })
   const { scrollYProgress: heroProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] })
@@ -126,8 +126,8 @@ function App() {
 
   useEffect(() => {
     localStorage.setItem('fallen-motion', motionRequested ? 'on' : 'off')
-    document.documentElement.dataset.motion = motionOn ? 'on' : 'off'
-  }, [motionOn, motionRequested])
+    document.documentElement.dataset.motion = animatePage ? 'on' : 'off'
+  }, [animatePage, motionRequested])
 
   useEffect(() => {
     const closeMenu = event => { if (event.key === 'Escape') setMenu(false) }
@@ -142,7 +142,7 @@ function App() {
   )
 
   return <>
-    <Motion.div className="reading-progress" aria-hidden="true" style={{ scaleX: motionOn ? progress : scrollYProgress }} />
+    <Motion.div className="reading-progress" aria-hidden="true" style={{ scaleX: animatePage ? progress : scrollYProgress }} />
     <header className="site-header">
       <a href="#home" className="wordmark" onClick={() => setMenu(false)}>JEFFIN BASIL<span>.</span></a>
       <nav className="desktop-nav" aria-label="Main navigation">{nav.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}</nav>
@@ -154,15 +154,15 @@ function App() {
       <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation" hidden={!menu}>{nav.map(([id, label]) => <a key={id} href={'#' + id} onClick={() => setMenu(false)}>{label}<ArrowUpRight size={16} /></a>)}</nav>
     </header>
 
-    <main ref={main}>
+    <main>
       <section id="home" className="hero" ref={hero} aria-labelledby="hero-title">
         <div className="hero-top"><span>COMPUTER SCIENCE / AI</span><span>KERALA, INDIA</span></div>
-        <Motion.div className="hero-title" aria-hidden="true" style={motionOn ? { y: titleY } : undefined}
-          initial={motionOn ? { clipPath: 'inset(0 0 100% 0)' } : false}
-          animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: motionOn ? 1.4 : 0, ease }}>PORTFOLIO</Motion.div>
+        <Motion.div className="hero-title" aria-hidden="true" style={animatePage ? { y: titleY } : undefined}
+          initial={animatePage ? { clipPath: 'inset(0 0 100% 0)' } : false}
+          animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: animatePage ? 1.4 : 0, ease }}>PORTFOLIO</Motion.div>
         <div className="hero-portrait">{media.portrait ? <img src={media.portrait} alt="Jeffin Basil" /> : <span className="placeholder-label">Portrait coming soon</span>}</div>
         <div className="hero-body">
-          <Motion.div className="hero-intro" initial={motionOn ? { opacity: 0, x: -32 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: motionOn ? 0.9 : 0, ease }}>
+          <Motion.div className="hero-intro" initial={animatePage ? { opacity: 0, x: -32 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: animatePage ? 0.9 : 0, ease }}>
             <p className="handwriting">Hello, I’m</p>
             <h1 id="hero-title">JEFFIN BASIL<span>.</span></h1>
             <p className="hero-role">AI &amp; SOFTWARE DEVELOPMENT</p>
@@ -175,16 +175,16 @@ function App() {
       </section>
 
       <section id="work" className="section" aria-labelledby="work-title">
-        <Reveal enabled={motionOn}><SectionHeading id="work-title" label="Portfolio" title="SELECTED WORK" /></Reveal>
+        <Reveal enabled={animatePage}><SectionHeading id="work-title" label="Portfolio" title="SELECTED WORK" /></Reveal>
         <div className="archive-bar">
           <div className="filters" role="group" aria-label="Project categories">
-            {categories.map(value => <button key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value)}>{value}{category === value && <Motion.span className="filter-line" layoutId={motionOn ? 'selected-category' : undefined} />}</button>)}
+            {categories.map(value => <button key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value)}>{value}{category === value && <Motion.span className="filter-line" layoutId={animatePage ? 'selected-category' : undefined} />}</button>)}
           </div>
           <label className="search-box"><Search size={16} /><input type="search" aria-label="Search projects" placeholder="Search projects" value={query} onChange={event => setQuery(event.target.value)} /></label>
         </div>
         <div className="project-grid">
-          <AnimatePresence initial={false}>{visibleProjects.map((item, index) => <Motion.article className="project-card" key={item.title} layout={motionOn}
-            initial={motionOn ? { opacity: 0, y: 20 } : false} animate={{ opacity: 1, y: 0 }} exit={motionOn ? { opacity: 0 } : undefined} transition={{ duration: motionOn ? 0.35 : 0, ease }}>
+          <AnimatePresence initial={false}>{visibleProjects.map((item, index) => <Motion.article className="project-card" key={item.title} layout={animatePage}
+            initial={animatePage ? { opacity: 0, y: 20 } : false} animate={{ opacity: 1, y: 0 }} exit={animatePage ? { opacity: 0 } : undefined} transition={{ duration: animatePage ? 0.35 : 0, ease }}>
             <button type="button" onClick={() => setProject(item)} aria-label={'View ' + item.title}>
               <div className="project-cover" data-category={item.category}><span className="eyebrow">{item.category} / {item.year}</span>{item.image && <img src={item.image} alt="" />}<span className="project-headline">{item.headline}</span>{!item.image && <span className="placeholder-label">Project media coming soon</span>}<span className="project-arrow"><ArrowUpRight size={21} /></span></div>
               <div className="project-caption"><span className="display">{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.stack.join(' · ')}</p></div></div>
@@ -200,14 +200,14 @@ function App() {
       </div>
 
       {sectionVisibility.recognition && <section id="recognition" className="section" aria-labelledby="recognition-title">
-        <Reveal enabled={motionOn}><div className="recognition">
+        <Reveal enabled={animatePage}><div className="recognition">
           <SectionHeading id="recognition-title" label="Recognition" title="AWARDS" />
           {media.awards.length ? <ul className="awards-list">{media.awards.map(award => <li key={award.title + award.year}><strong>{award.title}</strong><span>{award.event} · {award.year}</span></li>)}</ul> : <p className="placeholder-label">Awards and recognition coming soon</p>}
         </div></Reveal>
       </section>}
 
       {sectionVisibility.breakdown && <section id="breakdown" className="section" aria-labelledby="breakdown-title">
-        <Reveal enabled={motionOn}><SectionHeading id="breakdown-title" label="Behind the work" title="BREAKDOWN" />
+        <Reveal enabled={animatePage}><SectionHeading id="breakdown-title" label="Behind the work" title="BREAKDOWN" />
           {media.breakdownBefore && media.breakdownAfter ? <div className="breakdown">
             <div className="comparison" style={{ '--split': comparison + '%' }}><img src={media.breakdownAfter} alt="After" /><img src={media.breakdownBefore} alt="Before" /></div>
             <label>Before / After <input type="range" min="0" max="100" value={comparison} onChange={event => setComparison(Number(event.target.value))} /></label>
@@ -216,7 +216,7 @@ function App() {
       </section>}
 
       <section id="about" className="section" aria-labelledby="about-title">
-        <Reveal enabled={motionOn}>
+        <Reveal enabled={animatePage}>
           <SectionHeading id="about-title" label="Background" title="ABOUT ME" />
           <div className="about-grid">
             <div className="about-lead"><p>I’m a Computer Science and Engineering student specializing in Artificial Intelligence at SCMS School of Engineering and Technology. I build software, take part in hackathons, and explore how AI can solve practical problems.</p><h3>Currently exploring</h3><div className="tags">{exploring.map(tool => <span key={tool}>{tool}</span>)}</div></div>
@@ -226,7 +226,7 @@ function App() {
       </section>
 
       <section id="experience" className="section" aria-labelledby="experience-title">
-        <Reveal enabled={motionOn}><SectionHeading id="experience-title" label="Work and education" title="EXPERIENCE" />
+        <Reveal enabled={animatePage}><SectionHeading id="experience-title" label="Work and education" title="EXPERIENCE" />
           <div className="experience-list">{experience.map((role, index) => <div className="experience-row" key={role.title}>
             <button type="button" aria-expanded={expandedRole === index} aria-controls={'role-' + index} onClick={() => setExpandedRole(expandedRole === index ? null : index)}>
               <span className="role-date">{role.date}</span><span><strong>{role.title}</strong><small>{role.organization}</small></span>{expandedRole === index ? <Minus size={20} /> : <Plus size={20} />}
@@ -238,13 +238,13 @@ function App() {
       </section>
 
       <section id="contact" className="section" aria-labelledby="contact-title">
-        <Reveal enabled={motionOn}><SectionHeading id="contact-title" label="Contact" title="LET’S TALK" />
+        <Reveal enabled={animatePage}><SectionHeading id="contact-title" label="Contact" title="LET’S TALK" />
           {sectionVisibility.reel && <div className="reel-card">{media.reel ? <video src={media.reel} controls playsInline preload="metadata" aria-label="Showreel" /> : <div className="placeholder-frame"><Play size={22} /><span className="placeholder-label">Showreel coming soon</span></div>}</div>}
           <div className="contact-grid">{contacts.map(([label, text, url]) => <a href={url} key={label} target={url.startsWith('https:') ? '_blank' : undefined} rel={url.startsWith('https:') ? 'noopener noreferrer' : undefined}><span><small>{label}</small>{text}</span><ArrowUpRight size={18} /></a>)}</div>
         </Reveal>
       </section>
     </main>
-    {motionOn && swarmPending && <SwarmBuild contentRef={main} onFinish={finishSwarm} />}
+    {motionOn && swarmPending && <SwarmBuild onFinish={finishSwarm} />}
 
     <footer className="footer"><span>© {new Date().getFullYear()} Jeffin Basil</span><a href="#home">Back to top <ArrowUpRight size={15} /></a></footer>
     {project && <ProjectDialog project={project} onClose={() => setProject(null)} />}
