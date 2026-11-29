@@ -100,6 +100,7 @@ function ProjectDialog({ project, onClose }) {
       {project.video ? <video src={project.video} controls playsInline preload="metadata" /> : project.image && <img src={project.image} alt={project.title} />}<p>{project.summary}</p>
       {project.details.length > 0 && <ul>{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>}
       <div className="tags">{project.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
+      {project.source && <a className="resume-link project-source" href={project.source} target="_blank" rel="noopener noreferrer">View on GitHub <ArrowUpRight size={16} /></a>}
     </article>
   </dialog>
 }

@@ -50,5 +50,64 @@
     "image": "",
     "video": "",
     "details": []
+  },
+  {
+    "title": "Event Ticketing System",
+    "category": "Web",
+    "year": "2025",
+    "headline": "From registration to QR check-in.",
+    "summary": "An event management platform that handles individual and group registration, payment verification, QR ticket delivery, and mobile check-in.",
+    "stack": [
+      "FastAPI",
+      "React",
+      "Flutter",
+      "PostgreSQL",
+      "Cloudinary"
+    ],
+    "image": "",
+    "video": "",
+    "details": [
+      "Organizers review payments and manage registrations through an admin dashboard.",
+      "Attendees receive unique QR tickets by email. Staff scan them with a Flutter app at the door."
+    ],
+    "source": "https://github.com/FALLEN-01/Event-Ticketing-System"
+  },
+  {
+    "title": "Project Mnemosyne",
+    "category": "Game",
+    "year": "2025",
+    "headline": "A cyberpunk escape room in the browser.",
+    "summary": "A terminal-style escape room with four puzzle rooms and persistent team progress.",
+    "stack": [
+      "React",
+      "Vite",
+      "Google Sheets"
+    ],
+    "image": "",
+    "video": "",
+    "details": [
+      "Players decode messages, reconstruct phrases, and solve logic puzzles.",
+      "The game tracks team progress and completion times."
+    ],
+    "source": "https://github.com/FALLEN-01/Project_Mnemosyne"
+  },
+  {
+    "title": "PRISM Retrieval Middleware",
+    "category": "AI",
+    "year": "2026",
+    "headline": "Turn retrieved text into focused context.",
+    "summary": "A Python middleware layer that processes retrieved text before it reaches an LLM or classifier.",
+    "stack": [
+      "Python",
+      "ChromaDB",
+      "Sentence Transformers"
+    ],
+    "image": "",
+    "video": "",
+    "details": [
+      "Filters noise, removes near duplicates, and flags conflicting numeric claims.",
+      "Compresses the result to fit a configurable token budget."
+    ],
+    "source": "https://github.com/FALLEN-01/Pre-Retrieval-Information-Signal-Middleware-PRISM"
   }
 ]
