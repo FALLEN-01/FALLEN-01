@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { X } from 'lucide-react'
 
 const duration = 5200
@@ -88,7 +88,7 @@ function drawCursor(ctx, agent, x, y, width, opacity) {
   ctx.fillText(agent.name, labelX + 6, y + 25.3)
 }
 
-function paint(ctx, layout, elapsed) {
+function paint(ctx, layout, elapsed, scrollOffset = 0) {
   const { width, height, cellWidth, cellHeight, tiles, agents } = layout
   ctx.clearRect(0, 0, width, height)
   ctx.globalAlpha = 1
@@ -130,7 +130,7 @@ function paint(ctx, layout, elapsed) {
   const opacity = clamp(elapsed / 240) * (1 - clamp((elapsed - rebuildEnd - 180) / 680))
   agents.forEach((agent, index) => {
     const [x, y] = cursorPosition(agent, index, elapsed, width, height)
-    drawCursor(ctx, agent, x, y, width, opacity)
+    drawCursor(ctx, agent, x, y + scrollOffset, width, opacity)
   })
   ctx.globalAlpha = 1
 }
@@ -151,6 +151,17 @@ export default function SwarmIntro({ onFinish }) {
     let layout
     let frame
     let started
+    let lastScrollY = window.scrollY
+    let scrollTime = 0
+    let scrollOffset = 0
+
+    const onScroll = () => {
+      const position = window.scrollY
+      const delta = position - lastScrollY
+      lastScrollY = position
+      scrollTime = Math.min(1550, scrollTime + Math.abs(delta) * 0.9)
+      scrollOffset = Math.max(-80, Math.min(80, scrollOffset - delta * 0.45))
+    }
     const resize = () => {
       const { clientWidth: width, clientHeight: height } = canvas
       const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
@@ -161,12 +172,13 @@ export default function SwarmIntro({ onFinish }) {
     }
     const tick = now => {
       started ??= now
-      const elapsed = now - started
+      const elapsed = now - started + scrollTime
       if (elapsed >= duration) {
         onFinish()
         return
       }
-      paint(ctx, layout, elapsed)
+      paint(ctx, layout, elapsed, scrollOffset)
+      scrollOffset *= 0.87
       progressRef.current.style.transform = 'scaleX(' + clamp(elapsed / duration) + ')'
       frame = requestAnimationFrame(tick)
     }
@@ -177,24 +189,81 @@ export default function SwarmIntro({ onFinish }) {
     paint(ctx, layout, 0)
     frame = requestAnimationFrame(tick)
     window.addEventListener('resize', resize)
+    window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('keydown', onKeyDown)
     document.addEventListener('focusin', onFocus)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
+      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('keydown', onKeyDown)
       document.removeEventListener('focusin', onFocus)
     }
   }, [onFinish])
 
-  return <div className="swarm-intro" ref={panelRef} onWheel={onFinish} onPointerDown={event => {
-    if (event.target === event.currentTarget) onFinish()
-  }}>
+  return <div className="swarm-intro" ref={panelRef}>
     <canvas ref={canvasRef} aria-hidden="true" />
     <div className="swarm-progress" aria-hidden="true"><i ref={progressRef} /></div>
     <div className="swarm-controls">
       <span aria-hidden="true"><i />Building portfolio</span>
       <button type="button" onClick={onFinish}><X size={16} aria-hidden="true" /> Skip animation</button>
     </div>
+  </div>
+}
+
+const scrollCrew = crew.slice(0, 4)
+const scrollFade = 600
+
+export function ScrollSwarm() {
+  const layer = useRef(null)
+  useEffect(() => {
+    const overlay = layer.current
+    const actors = Array.from(overlay.children)
+    let lastScrollY = window.scrollY
+    let lastScrollTime = 0
+    let direction = 1
+    let frame
+
+    const paint = now => {
+      const age = now - lastScrollTime
+      if (age >= scrollFade) {
+        overlay.style.opacity = '0'
+        frame = undefined
+        return
+      }
+
+      const width = window.innerWidth
+      const height = window.innerHeight
+      const phase = lastScrollY / 150
+      overlay.style.opacity = String(0.8 * (1 - ease(clamp((age - 80) / (scrollFade - 80)))))
+      actors.forEach((actor, index) => {
+        const left = index % 2 === 0
+        const spread = 10 + 12 * (1 + Math.sin(phase + index * 2))
+        const x = left ? spread : width - 82 - spread
+        const drift = direction * Math.min(34, age * 0.07)
+        const y = Math.round(height * (0.23 + index * 0.16) + Math.cos(phase + index * 1.3) * 36 - drift)
+        actor.style.transform = 'translate3d(' + Math.round(x) + 'px,' + y + 'px,0)'
+      })
+      frame = requestAnimationFrame(paint)
+    }
+
+    const onScroll = () => {
+      const position = window.scrollY
+      if (position === lastScrollY) return
+      direction = Math.sign(position - lastScrollY)
+      lastScrollY = position
+      lastScrollTime = performance.now()
+      frame ??= requestAnimationFrame(paint)
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (frame !== undefined) cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  return <div className="scroll-swarm" ref={layer} aria-hidden="true">
+    {scrollCrew.map(([name, color]) => <div className="scroll-swarm-cursor" key={name} style={{ '--cursor-color': color }}><span>{name}</span></div>)}
   </div>
 }

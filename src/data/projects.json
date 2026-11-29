@@ -109,5 +109,65 @@
       "Compresses the result to fit a configurable token budget."
     ],
     "source": "https://github.com/FALLEN-01/Pre-Retrieval-Information-Signal-Middleware-PRISM"
+  },
+  {
+    "title": "MOD-RAG",
+    "category": "AI",
+    "year": "2026",
+    "headline": "Find the right context in a codebase.",
+    "summary": "A local retrieval tool for code repositories. It indexes source files and returns relevant snippets as JSON for editors and coding agents.",
+    "stack": [
+      "Python",
+      "RAG",
+      "CLI"
+    ],
+    "image": "",
+    "video": "",
+    "details": [
+      "Runs its index locally without an external service.",
+      "Breaks relevance ties in favor of recently updated files."
+    ],
+    "source": "https://github.com/FALLEN-01/MOD-RAG"
+  },
+  {
+    "title": "Amon License Management",
+    "category": "Web",
+    "year": "2025",
+    "headline": "Manage licenses and registered devices.",
+    "summary": "A licensing platform with an admin dashboard, a customer portal, and a backend for license validation and device management.",
+    "stack": [
+      "FastAPI",
+      "React",
+      "MySQL",
+      "SQLAlchemy",
+      "Tailwind CSS"
+    ],
+    "image": "",
+    "video": "",
+    "details": [
+      "Admins can create and manage licenses and monitor active sessions.",
+      "Customers can check their license status and manage registered devices."
+    ],
+    "source": "https://github.com/FALLEN-01/Amon"
+  },
+  {
+    "title": "Salon Billing Software",
+    "category": "App",
+    "year": "2025",
+    "headline": "Create invoices and track salon payments.",
+    "summary": "A Flutter billing app for salon operations on Windows and Android. It creates invoices, applies discounts, and keeps a searchable bill history.",
+    "stack": [
+      "Flutter",
+      "Dart",
+      "SQLite",
+      "Excel"
+    ],
+    "image": "",
+    "video": "",
+    "details": [
+      "Keeps billing records and service prices in a local SQLite database.",
+      "Exports billing records to Excel and supports local backups."
+    ],
+    "source": "https://github.com/FALLEN-01/Billing_Software"
   }
 ]

@@ -61,7 +61,7 @@ h1 span, h2 span, .wordmark span { color: var(--red) }
 .section-heading h2 { margin-top: 9px; font-size: clamp(40px, 7.4vw, 113px); line-height: .98; letter-spacing: -.018em }
 .archive-bar, .filters { display: flex; align-items: center; gap: 16px }
 .archive-bar { justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; border-block: 1px solid var(--line) }
-.filters { gap: clamp(6px, 2vw, 24px) }
+.filters { gap: clamp(6px, 2vw, 24px); flex-wrap: wrap }
 .filters button { position: relative; min-height: 44px; min-width: 44px; padding: 0 4px; font-size: .78rem; color: var(--muted) }
 .filters button[aria-pressed=true] { color: var(--ink) }
 .filter-line { position: absolute; inset: auto 0 0; height: 2px; background: var(--red) }
@@ -163,7 +163,7 @@ dialog::backdrop { background: #000c }
   *, *::before, *::after { transition-duration: .01ms !important }
 }
 
-.swarm-intro { position: fixed; inset: 0; z-index: 20; contain: strict; }
+.swarm-intro { position: fixed; inset: 0; z-index: 20; contain: strict; touch-action: pan-y; }
 .swarm-intro canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
 .swarm-progress { position: absolute; inset: 0 0 auto; height: 3px; background: #5e2832; pointer-events: none; }
 .swarm-progress i { display: block; width: 100%; height: 100%; background: #ff6476; transform: scaleX(0); transform-origin: left; }
@@ -178,4 +178,15 @@ dialog::backdrop { background: #000c }
 }
 @media (prefers-reduced-motion: reduce) {
   .swarm-intro { display: none; }
+}
+
+.scroll-swarm { position: fixed; inset: 0; z-index: 3; opacity: 0; pointer-events: none; contain: strict; }
+.scroll-swarm-cursor { position: absolute; top: 0; left: 0; color: #090909; font-size: .63rem; font-weight: 800; }
+.scroll-swarm-cursor::before { content: ''; display: block; width: 15px; height: 16px; background: var(--cursor-color); clip-path: polygon(0 0, 100% 62%, 48% 71%, 23% 100%); }
+.scroll-swarm-cursor span { display: block; width: max-content; margin: -3px 0 0 12px; padding: 1px 5px; background: var(--cursor-color); }
+@media (max-width: 600px) {
+  .scroll-swarm-cursor:nth-child(n+3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-swarm { display: none; }
 }

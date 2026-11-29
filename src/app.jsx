@@ -4,7 +4,7 @@ import { AnimatePresence, motion as Motion, useReducedMotion, useScroll, useSpri
 import { ArrowDown, ArrowUpRight, Download, Menu, Minus, Pause, Play, Plus, Search, X } from 'lucide-react'
 import projects from './data/projects.json'
 import brands from './data/brands.json'
-import SwarmIntro from './swarm.jsx'
+import SwarmIntro, { ScrollSwarm } from './swarm.jsx'
 import './styles.css'
 
 const experience = [
@@ -141,7 +141,7 @@ function App() {
   )
 
   return <>
-    {swarmPending && motionOn && <SwarmIntro onFinish={finishSwarm} />}
+    {motionOn && (swarmPending ? <SwarmIntro onFinish={finishSwarm} /> : <ScrollSwarm />)}
     <Motion.div className="reading-progress" aria-hidden="true" style={{ scaleX: motionOn ? progress : scrollYProgress }} />
     <header className="site-header">
       <a href="#home" className="wordmark" onClick={() => setMenu(false)}>JEFFIN BASIL<span>.</span></a>
