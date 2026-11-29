@@ -1,13 +1,6 @@
 {
-  "buildCommand": "npm run build",
+  "framework": null,
+  "buildCommand": "npm run build -- --stage",
   "outputDirectory": "dist",
-  "devCommand": "npm run dev",
-  "installCommand": "npm install",
-  "framework": "vite",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
+  "devCommand": "npm run dev"
 }

@@ -1,0 +1,54 @@
+[
+  {
+    "title": "Prism",
+    "category": "AI",
+    "year": "2026",
+    "headline": "Search and chat with local documents.",
+    "summary": "A Windows desktop app for searching and chatting with documents locally. Answers cite their sources, and documents stay on the device.",
+    "stack": [
+      "Electron",
+      "Microsoft Foundry Local",
+      "ChromaDB",
+      "SQLite"
+    ],
+    "image": "",
+    "video": "",
+    "details": [
+      "Designed the Electron shell and local model management.",
+      "Built the retrieval pipeline from document ingestion and embeddings to ChromaDB retrieval and cited answers."
+    ]
+  },
+  {
+    "title": "Conference Management Platform",
+    "category": "Web",
+    "year": "2025–Present",
+    "headline": "From paper submission to review.",
+    "summary": "A conference frontend with role-based dashboards for authors, reviewers, and organizers.",
+    "stack": [
+      "React 19",
+      "Vite",
+      "Tailwind CSS",
+      "REST APIs"
+    ],
+    "image": "",
+    "video": "",
+    "details": [
+      "Integrated REST APIs and protected routes for three user roles.",
+      "Built a responsive PDF submission workflow with drag-and-drop, validation, and live preview."
+    ]
+  },
+  {
+    "title": "ScramPad",
+    "category": "Hackathon",
+    "year": "2025",
+    "headline": "A text editor built to sabotage productivity.",
+    "summary": "An open-source text editor built overnight with a teammate for Useless Projects 2.0 at the TinkerHub SSET Hackathon.",
+    "stack": [
+      "TinkerHub SSET",
+      "Useless Projects 2.0"
+    ],
+    "image": "",
+    "video": "",
+    "details": []
+  }
+]

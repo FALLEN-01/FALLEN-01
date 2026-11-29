@@ -1,0 +1,245 @@
+import { StrictMode, useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { AnimatePresence, motion as Motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { ArrowDown, ArrowUpRight, Download, Menu, Minus, Pause, Play, Plus, Search, X } from 'lucide-react'
+import projects from './data/projects.json'
+import brands from './data/brands.json'
+import './styles.css'
+
+const experience = [
+  {
+    date: 'Jun–Jul 2026',
+    title: 'AI Specialist Trainee',
+    organization: 'Beinex · Kochi, Kerala · Hybrid',
+    details: 'Worked on local LLM and retrieval-augmented generation workflows using Microsoft Foundry Local. Built Prism, an Electron desktop app for document search and chat.',
+  },
+  {
+    date: 'Mar 2025–Jun 2026',
+    title: 'Webmaster',
+    organization: 'IEEE SSET Student Branch · Kochi, Kerala',
+    details: 'Maintained the branch website and handled technical updates. Led IEEE Cryptiq, a state-level debugging contest with 17 teams, and authored its challenges.',
+  },
+]
+
+const education = [
+  ['SCMS School of Engineering and Technology', 'B.Tech in Computer Science and Engineering (Artificial Intelligence)', '2023–Present'],
+  ['Chinmaya Vidyalaya Vaduthala', 'Higher Secondary Education (Class XII) · 98% in Computer Science', '2023'],
+  ['Chinmaya Vidyalaya Vaduthala', 'Secondary School Examination (Class X, CBSE) · 90.2%', '2021'],
+]
+
+const certifications = [
+  ['Google', 'Generative AI, Large Language Models, Responsible AI', '2024'],
+  ['Cisco', 'Introduction to Cybersecurity, Data Science, Modern AI, Networking Basics', '2025'],
+  ['Forage Job Simulations', 'Deloitte Cyber, Deloitte Data Analytics, Tata iQ GenAI Data Analytics', '2025'],
+]
+
+const skills = [
+  ['Languages', 'Python, JavaScript, Java, C, C++, Go, Dart, R'],
+  ['Frameworks and libraries', 'Flask, FastAPI, React, Vite, Tailwind CSS, Electron, Flutter'],
+  ['AI and data', 'LLMs, RAG, Foundry Local, synthetic data, data analytics'],
+  ['Databases and tools', 'MySQL, SQLite, REST APIs, Docker, Git, Microsoft Excel'],
+  ['Systems', 'Windows, Linux, networking'],
+]
+
+const exploring = ['Vite', 'Flutter', 'Godot', 'Go', 'R']
+
+const contacts = [
+  ['Email', 'jeffinbasil326@gmail.com', 'mailto:jeffinbasil326@gmail.com'],
+  ['GitHub', 'FALLEN-01', 'https://github.com/FALLEN-01'],
+  ['LinkedIn', 'Jeffin Basil', 'https://linkedin.com/in/jeffin-basil'],
+  ['Instagram', '@jeff_clicks_75', 'https://instagram.com/jeff_clicks_75'],
+  ['Pinterest', 'Jeffin Basil', 'https://pin.it/7s2yyXpLb'],
+]
+/* Add media under Asset/ and use paths relative to index.html, such as "./Asset/img/portrait.png". */
+const media = {
+  portrait: '',
+  reel: '',
+  breakdownBefore: '',
+  breakdownAfter: '',
+  awards: [], // entries: { title: '', event: '', year: '' }
+}
+
+const nav = [['work', 'Work'], ['about', 'About'], ['experience', 'Experience'], ['contact', 'Contact']]
+const categories = ['All', ...new Set(projects.map(project => project.category))]
+const ease = [0.22, 1, 0.36, 1]
+const resume = './Asset/cv/Jeffin_Basil_Resume.pdf'
+
+function SectionHeading({ label, title, id }) {
+  return <div className="section-heading"><p className="eyebrow">{label}</p><h2 id={id}>{title}<span>.</span></h2></div>
+}
+
+function Reveal({ enabled, children }) {
+  return <Motion.div initial={enabled ? { opacity: 0, y: 32 } : false}
+    whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }}
+    transition={{ duration: enabled ? 0.75 : 0, ease }}>{children}</Motion.div>
+}
+
+function ProjectDialog({ project, onClose }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const dialog = ref.current
+    const trigger = document.activeElement
+    dialog.showModal()
+    return () => {
+      dialog.close()
+      trigger?.focus({ preventScroll: true })
+    }
+  }, [])
+
+  return <dialog ref={ref} aria-labelledby="project-title" onCancel={event => {
+    event.preventDefault()
+    onClose()
+  }} onClick={event => { if (event.target === event.currentTarget) onClose() }}>
+    <article className="dialog-content">
+      <header><p className="eyebrow">{project.category} / {project.year}</p><button className="icon-button" type="button" onClick={onClose} aria-label="Close project"><X /></button></header>
+      <h2 id="project-title">{project.title}</h2>
+      {project.video ? <video src={project.video} controls playsInline preload="metadata" /> : project.image && <img src={project.image} alt={project.title} />}<p>{project.summary}</p>
+      {project.details.length > 0 && <ul>{project.details.map(detail => <li key={detail}>{detail}</li>)}</ul>}
+      <div className="tags">{project.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
+    </article>
+  </dialog>
+}
+
+function App() {
+  const reduced = useReducedMotion()
+  const [motionRequested, setMotionRequested] = useState(() => localStorage.getItem('fallen-motion') !== 'off')
+  const [menu, setMenu] = useState(false)
+  const [category, setCategory] = useState('All')
+  const [query, setQuery] = useState('')
+  const [project, setProject] = useState(null)
+  const [comparison, setComparison] = useState(50)
+  const [expandedRole, setExpandedRole] = useState(0)
+  const hero = useRef(null)
+  const motionOn = motionRequested && !reduced
+  const { scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 150, damping: 30 })
+  const { scrollYProgress: heroProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] })
+  const titleY = useTransform(heroProgress, [0, 1], [0, 180])
+
+  useEffect(() => {
+    localStorage.setItem('fallen-motion', motionRequested ? 'on' : 'off')
+    document.documentElement.dataset.motion = motionOn ? 'on' : 'off'
+  }, [motionOn, motionRequested])
+
+  useEffect(() => {
+    const closeMenu = event => { if (event.key === 'Escape') setMenu(false) }
+    window.addEventListener('keydown', closeMenu)
+    return () => window.removeEventListener('keydown', closeMenu)
+  }, [])
+
+  const search = query.trim().toLowerCase()
+  const visibleProjects = projects.filter(item =>
+    (category === 'All' || category === item.category) &&
+    [item.title, item.category, ...item.stack].some(value => value.toLowerCase().includes(search)),
+  )
+
+  return <>
+    <Motion.div className="reading-progress" aria-hidden="true" style={{ scaleX: motionOn ? progress : scrollYProgress }} />
+    <header className="site-header">
+      <a href="#home" className="wordmark" onClick={() => setMenu(false)}>JEFFIN BASIL<span>.</span></a>
+      <nav className="desktop-nav" aria-label="Main navigation">{nav.map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}</nav>
+      <div className="header-actions">
+        <button className="motion-toggle" type="button" aria-pressed={motionOn} aria-label="Motion" disabled={Boolean(reduced)} onClick={() => setMotionRequested(value => !value)}>{motionOn ? <Pause size={14} /> : <Play size={14} />}<span>Motion {motionOn ? 'on' : 'off'}</span></button>
+        <a href="#contact" className="header-contact">Let’s talk <ArrowUpRight size={16} /></a>
+        <button className="menu-toggle icon-button" type="button" aria-label={menu ? 'Close menu' : 'Open menu'} aria-controls="mobile-nav" aria-expanded={menu} onClick={() => setMenu(value => !value)}>{menu ? <X /> : <Menu />}</button>
+      </div>
+      <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation" hidden={!menu}>{nav.map(([id, label]) => <a key={id} href={'#' + id} onClick={() => setMenu(false)}>{label}<ArrowUpRight size={16} /></a>)}</nav>
+    </header>
+
+    <main>
+      <section id="home" className="hero" ref={hero} aria-labelledby="hero-title">
+        <div className="hero-top"><span>COMPUTER SCIENCE / AI</span><span>KERALA, INDIA</span></div>
+        <Motion.div className="hero-title" aria-hidden="true" style={motionOn ? { y: titleY } : undefined}
+          initial={motionOn ? { clipPath: 'inset(0 0 100% 0)' } : false}
+          animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: motionOn ? 1.4 : 0, ease }}>PORTFOLIO</Motion.div>
+        <div className="hero-portrait">{media.portrait ? <img src={media.portrait} alt="Jeffin Basil" /> : <span className="placeholder-label">Portrait coming soon</span>}</div>
+        <div className="hero-body">
+          <Motion.div className="hero-intro" initial={motionOn ? { opacity: 0, x: -32 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: motionOn ? 0.9 : 0, ease }}>
+            <p className="handwriting">Hello, I’m</p>
+            <h1 id="hero-title">JEFFIN BASIL<span>.</span></h1>
+            <p className="hero-role">AI &amp; SOFTWARE DEVELOPMENT</p>
+            <p className="hero-description">I build local AI tools and web applications, and I enjoy learning by making things.</p>
+            <a className="primary-link" href="#work">View my work <ArrowDown size={17} /></a>
+          </Motion.div>
+          <a className="resume-link" href={resume} download><Download size={18} /> Download résumé</a>
+        </div>
+        <div className="hero-bottom"><a href="#work">SELECTED WORK <ArrowDown size={13} /></a><span>FALLEN-01 / JEFFIN BASIL</span></div>
+      </section>
+
+      <section id="work" className="section" aria-labelledby="work-title">
+        <Reveal enabled={motionOn}><SectionHeading id="work-title" label="Portfolio" title="SELECTED WORK" /></Reveal>
+        <div className="archive-bar">
+          <div className="filters" role="group" aria-label="Project categories">
+            {categories.map(value => <button key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value)}>{value}{category === value && <Motion.span className="filter-line" layoutId={motionOn ? 'selected-category' : undefined} />}</button>)}
+          </div>
+          <label className="search-box"><Search size={16} /><input type="search" aria-label="Search projects" placeholder="Search projects" value={query} onChange={event => setQuery(event.target.value)} /></label>
+        </div>
+        <div className="project-grid">
+          <AnimatePresence initial={false}>{visibleProjects.map((item, index) => <Motion.article className="project-card" key={item.title} layout={motionOn}
+            initial={motionOn ? { opacity: 0, y: 20 } : false} animate={{ opacity: 1, y: 0 }} exit={motionOn ? { opacity: 0 } : undefined} transition={{ duration: motionOn ? 0.35 : 0, ease }}>
+            <button type="button" onClick={() => setProject(item)} aria-label={'View ' + item.title}>
+              <div className="project-cover" data-category={item.category}><span className="eyebrow">{item.category} / {item.year}</span>{item.image && <img src={item.image} alt="" />}<span className="project-headline">{item.headline}</span>{!item.image && <span className="placeholder-label">Project media coming soon</span>}<span className="project-arrow"><ArrowUpRight size={21} /></span></div>
+              <div className="project-caption"><span className="display">{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.stack.join(' · ')}</p></div></div>
+            </button>
+          </Motion.article>)}</AnimatePresence>
+          {visibleProjects.length === 0 && <p role="status" className="muted">No projects match your search.</p>}
+        </div>
+      </section>
+
+      <div className="brand-section">
+        <p className="eyebrow">Collaborators</p>
+        {brands.length ? <ul>{brands.map(brand => <li key={brand.name}><img src={brand.image} alt={brand.name} /></li>)}</ul> : <span className="placeholder-label">Logos coming soon</span>}
+      </div>
+
+      <section id="recognition" className="section" aria-labelledby="recognition-title">
+        <Reveal enabled={motionOn}><div className="recognition">
+          <SectionHeading id="recognition-title" label="Recognition" title="AWARDS" />
+          {media.awards.length ? <ul className="awards-list">{media.awards.map(award => <li key={award.title + award.year}><strong>{award.title}</strong><span>{award.event} · {award.year}</span></li>)}</ul> : <p className="placeholder-label">Awards and recognition coming soon</p>}
+        </div></Reveal>
+      </section>
+
+      <section id="breakdown" className="section" aria-labelledby="breakdown-title">
+        <Reveal enabled={motionOn}><SectionHeading id="breakdown-title" label="Behind the work" title="BREAKDOWN" />
+          {media.breakdownBefore && media.breakdownAfter ? <div className="breakdown">
+            <div className="comparison" style={{ '--split': comparison + '%' }}><img src={media.breakdownAfter} alt="After" /><img src={media.breakdownBefore} alt="Before" /></div>
+            <label>Before / After <input type="range" min="0" max="100" value={comparison} onChange={event => setComparison(Number(event.target.value))} /></label>
+          </div> : <div className="breakdown placeholder-frame"><span className="placeholder-label">Before and after media coming soon</span></div>}
+        </Reveal>
+      </section>
+
+      <section id="about" className="section" aria-labelledby="about-title">
+        <Reveal enabled={motionOn}>
+          <SectionHeading id="about-title" label="Background" title="ABOUT ME" />
+          <div className="about-grid">
+            <div className="about-lead"><p>I’m a Computer Science and Engineering student specializing in Artificial Intelligence at SCMS School of Engineering and Technology. I build software, take part in hackathons, and explore how AI can solve practical problems.</p><h3>Currently exploring</h3><div className="tags">{exploring.map(tool => <span key={tool}>{tool}</span>)}</div></div>
+            <div><h3>Technical skills</h3><dl className="skill-list">{skills.map(([label, text]) => <div key={label}><dt>{label}</dt><dd>{text}</dd></div>)}</dl></div>
+          </div>
+        </Reveal>
+      </section>
+
+      <section id="experience" className="section" aria-labelledby="experience-title">
+        <Reveal enabled={motionOn}><SectionHeading id="experience-title" label="Work and education" title="EXPERIENCE" />
+          <div className="experience-list">{experience.map((role, index) => <div className="experience-row" key={role.title}>
+            <button type="button" aria-expanded={expandedRole === index} aria-controls={'role-' + index} onClick={() => setExpandedRole(expandedRole === index ? null : index)}>
+              <span className="role-date">{role.date}</span><span><strong>{role.title}</strong><small>{role.organization}</small></span>{expandedRole === index ? <Minus size={20} /> : <Plus size={20} />}
+            </button>
+            <p id={'role-' + index} hidden={expandedRole !== index}>{role.details}</p>
+          </div>)}</div>
+          <div className="about-grid credentials">{[['Education', education], ['Certifications', certifications]].map(([label, entries]) => <div key={label}><h3>{label}</h3><ul>{entries.map(([name, description, date]) => <li key={name + date}><div><strong>{name}</strong><p>{description}</p></div><span>{date}</span></li>)}</ul></div>)}</div>
+        </Reveal>
+      </section>
+
+      <section id="contact" className="section" aria-labelledby="contact-title">
+        <Reveal enabled={motionOn}><SectionHeading id="contact-title" label="Contact" title="LET’S TALK" />
+          <div className="reel-card">{media.reel ? <video src={media.reel} controls playsInline preload="metadata" aria-label="Showreel" /> : <div className="placeholder-frame"><Play size={22} /><span className="placeholder-label">Showreel coming soon</span></div>}</div>
+          <div className="contact-grid">{contacts.map(([label, text, url]) => <a href={url} key={label} target={url.startsWith('https:') ? '_blank' : undefined} rel={url.startsWith('https:') ? 'noopener noreferrer' : undefined}><span><small>{label}</small>{text}</span><ArrowUpRight size={18} /></a>)}</div>
+        </Reveal>
+      </section>
+    </main>
+
+    <footer className="footer"><span>© {new Date().getFullYear()} Jeffin Basil</span><a href="#home">Back to top <ArrowUpRight size={15} /></a></footer>
+    {project && <ProjectDialog project={project} onClose={() => setProject(null)} />}
+  </>
+}
+
+createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>)
