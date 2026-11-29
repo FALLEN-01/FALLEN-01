@@ -4,7 +4,7 @@ import { AnimatePresence, motion as Motion, useReducedMotion, useScroll, useSpri
 import { ArrowDown, ArrowUpRight, Download, Menu, Minus, Pause, Play, Plus, Search, X } from 'lucide-react'
 import projects from './data/projects.json'
 import brands from './data/brands.json'
-import SwarmIntro, { ScrollSwarm } from './swarm.jsx'
+import SwarmBuild from './swarm.jsx'
 import './styles.css'
 
 const experience = [
@@ -115,6 +115,7 @@ function App() {
   const [comparison, setComparison] = useState(50)
   const [expandedRole, setExpandedRole] = useState(0)
   const hero = useRef(null)
+  const main = useRef(null)
   const motionOn = motionRequested && !reduced
   const [swarmPending, setSwarmPending] = useState(() => Boolean(motionOn))
   const finishSwarm = useCallback(() => setSwarmPending(false), [])
@@ -141,7 +142,6 @@ function App() {
   )
 
   return <>
-    {motionOn && (swarmPending ? <SwarmIntro onFinish={finishSwarm} /> : <ScrollSwarm />)}
     <Motion.div className="reading-progress" aria-hidden="true" style={{ scaleX: motionOn ? progress : scrollYProgress }} />
     <header className="site-header">
       <a href="#home" className="wordmark" onClick={() => setMenu(false)}>JEFFIN BASIL<span>.</span></a>
@@ -154,7 +154,7 @@ function App() {
       <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation" hidden={!menu}>{nav.map(([id, label]) => <a key={id} href={'#' + id} onClick={() => setMenu(false)}>{label}<ArrowUpRight size={16} /></a>)}</nav>
     </header>
 
-    <main>
+    <main ref={main}>
       <section id="home" className="hero" ref={hero} aria-labelledby="hero-title">
         <div className="hero-top"><span>COMPUTER SCIENCE / AI</span><span>KERALA, INDIA</span></div>
         <Motion.div className="hero-title" aria-hidden="true" style={motionOn ? { y: titleY } : undefined}
@@ -244,6 +244,7 @@ function App() {
         </Reveal>
       </section>
     </main>
+    {motionOn && swarmPending && <SwarmBuild contentRef={main} onFinish={finishSwarm} />}
 
     <footer className="footer"><span>© {new Date().getFullYear()} Jeffin Basil</span><a href="#home">Back to top <ArrowUpRight size={15} /></a></footer>
     {project && <ProjectDialog project={project} onClose={() => setProject(null)} />}

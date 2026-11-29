@@ -163,11 +163,10 @@ dialog::backdrop { background: #000c }
   *, *::before, *::after { transition-duration: .01ms !important }
 }
 
-.swarm-intro { position: fixed; inset: 0; z-index: 20; contain: strict; touch-action: pan-y; }
-.swarm-intro canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
-.swarm-progress { position: absolute; inset: 0 0 auto; height: 3px; background: #5e2832; pointer-events: none; }
-.swarm-progress i { display: block; width: 100%; height: 100%; background: #ff6476; transform: scaleX(0); transform-origin: left; }
-.swarm-controls { position: absolute; inset: auto var(--pad) max(18px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; gap: 12px; align-items: center; pointer-events: none; }
+.swarm-build { position: fixed; inset: 0; z-index: 3; contain: strict; pointer-events: none; }
+.swarm-build canvas { display: block; width: 100%; height: 100%; }
+.swarm-controls { position: absolute; inset: auto var(--pad) max(18px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.swarm-controls[hidden] { display: none; }
 .swarm-controls span, .swarm-controls button { display: inline-flex; gap: 8px; align-items: center; padding: 0 12px; min-height: 44px; border: 1px solid #6f4249; background: #120e11; color: #f2efeb; font-size: .75rem; font-weight: 800; }
 .swarm-controls span i { width: 7px; height: 7px; border-radius: 50%; background: #ff6476; }
 .swarm-controls button { pointer-events: auto; }
@@ -177,16 +176,5 @@ dialog::backdrop { background: #000c }
   .swarm-controls span, .swarm-controls button { padding: 0 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .swarm-intro { display: none; }
-}
-
-.scroll-swarm { position: fixed; inset: 0; z-index: 3; opacity: 0; pointer-events: none; contain: strict; }
-.scroll-swarm-cursor { position: absolute; top: 0; left: 0; color: #090909; font-size: .63rem; font-weight: 800; }
-.scroll-swarm-cursor::before { content: ''; display: block; width: 15px; height: 16px; background: var(--cursor-color); clip-path: polygon(0 0, 100% 62%, 48% 71%, 23% 100%); }
-.scroll-swarm-cursor span { display: block; width: max-content; margin: -3px 0 0 12px; padding: 1px 5px; background: var(--cursor-color); }
-@media (max-width: 600px) {
-  .scroll-swarm-cursor:nth-child(n+3) { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-swarm { display: none; }
+  .swarm-build { display: none; }
 }
