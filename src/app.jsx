@@ -183,13 +183,21 @@ function App() {
           <label className="search-box"><Search size={16} /><input type="search" aria-label="Search projects" placeholder="Search projects" value={query} onChange={event => setQuery(event.target.value)} /></label>
         </div>
         <div className="project-grid">
-          <AnimatePresence initial={false}>{visibleProjects.map((item, index) => <Motion.article className="project-card" key={item.title} layout={animatePage}
-            initial={animatePage ? { opacity: 0, y: 20 } : false} animate={{ opacity: 1, y: 0 }} exit={animatePage ? { opacity: 0 } : undefined} transition={{ duration: animatePage ? 0.35 : 0, ease }}>
-            <button type="button" onClick={() => setProject(item)} aria-label={'View ' + item.title}>
-              <div className="project-cover" data-category={item.category}><span className="eyebrow">{item.category} / {item.year}</span>{item.image && <img src={item.image} alt="" />}<span className="project-headline">{item.headline}</span>{!item.image && <span className="placeholder-label">Project media coming soon</span>}<span className="project-arrow"><ArrowUpRight size={21} /></span></div>
-              <div className="project-caption"><span className="display">{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.stack.join(' · ')}</p></div></div>
-            </button>
-          </Motion.article>)}</AnimatePresence>
+          <AnimatePresence initial={false}>{visibleProjects.map((item, index) => {
+            const cover = item.cover || item.image
+            return <Motion.article className="project-card" key={item.title} layout={animatePage}
+              initial={animatePage ? { opacity: 0, y: 20 } : false} animate={{ opacity: 1, y: 0 }} exit={animatePage ? { opacity: 0 } : undefined} transition={{ duration: animatePage ? 0.35 : 0, ease }}>
+              <button type="button" onClick={() => setProject(item)} aria-label={'View ' + item.title}>
+                <div className="project-cover" data-category={item.category} data-has-cover={Boolean(cover)}>
+                    {cover && <img src={cover} alt="" loading="lazy" decoding="async" />}
+                    <span className="eyebrow">{item.category} / {item.year}</span>
+                    <span className="project-headline">{item.headline}</span>
+                    <span className="project-arrow"><ArrowUpRight size={21} /></span>
+                  </div>
+                <div className="project-caption"><span className="display">{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.stack.join(' · ')}</p></div></div>
+              </button>
+            </Motion.article>
+          })}</AnimatePresence>
           {visibleProjects.length === 0 && <p role="status" className="muted">No projects match your search.</p>}
         </div>
       </section>

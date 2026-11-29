@@ -16,7 +16,8 @@
     "details": [
       "Designed the Electron shell and local model management.",
       "Built the retrieval pipeline from document ingestion and embeddings to ChromaDB retrieval and cited answers."
-    ]
+    ],
+    "cover": "./Asset/img/projects/prism.webp"
   },
   {
     "title": "Conference Management Platform",
@@ -35,7 +36,8 @@
     "details": [
       "Integrated REST APIs and protected routes for three user roles.",
       "Built a responsive PDF submission workflow with drag-and-drop, validation, and live preview."
-    ]
+    ],
+    "cover": "./Asset/img/projects/conference.webp"
   },
   {
     "title": "ScramPad",
@@ -49,7 +51,8 @@
     ],
     "image": "",
     "video": "",
-    "details": []
+    "details": [],
+    "cover": "./Asset/img/projects/scrampad.webp"
   },
   {
     "title": "Event Ticketing System",
@@ -70,7 +73,8 @@
       "Organizers review payments and manage registrations through an admin dashboard.",
       "Attendees receive unique QR tickets by email. Staff scan them with a Flutter app at the door."
     ],
-    "source": "https://github.com/FALLEN-01/Event-Ticketing-System"
+    "source": "https://github.com/FALLEN-01/Event-Ticketing-System",
+    "cover": "./Asset/img/projects/event-ticketing.webp"
   },
   {
     "title": "Project Mnemosyne",
@@ -89,7 +93,8 @@
       "Players decode messages, reconstruct phrases, and solve logic puzzles.",
       "The game tracks team progress and completion times."
     ],
-    "source": "https://github.com/FALLEN-01/Project_Mnemosyne"
+    "source": "https://github.com/FALLEN-01/Project_Mnemosyne",
+    "cover": "./Asset/img/projects/mnemosyne.webp"
   },
   {
     "title": "PRISM Retrieval Middleware",
@@ -108,7 +113,8 @@
       "Filters noise, removes near duplicates, and flags conflicting numeric claims.",
       "Compresses the result to fit a configurable token budget."
     ],
-    "source": "https://github.com/FALLEN-01/Pre-Retrieval-Information-Signal-Middleware-PRISM"
+    "source": "https://github.com/FALLEN-01/Pre-Retrieval-Information-Signal-Middleware-PRISM",
+    "cover": "./Asset/img/projects/prism-retrieval.webp"
   },
   {
     "title": "MOD-RAG",
@@ -127,7 +133,8 @@
       "Runs its index locally without an external service.",
       "Breaks relevance ties in favor of recently updated files."
     ],
-    "source": "https://github.com/FALLEN-01/MOD-RAG"
+    "source": "https://github.com/FALLEN-01/MOD-RAG",
+    "cover": "./Asset/img/projects/mod-rag.webp"
   },
   {
     "title": "Amon License Management",
@@ -148,7 +155,8 @@
       "Admins can create and manage licenses and monitor active sessions.",
       "Customers can check their license status and manage registered devices."
     ],
-    "source": "https://github.com/FALLEN-01/Amon"
+    "source": "https://github.com/FALLEN-01/Amon",
+    "cover": "./Asset/img/projects/amon.webp"
   },
   {
     "title": "Salon Billing Software",
@@ -168,6 +176,7 @@
       "Keeps billing records and service prices in a local SQLite database.",
       "Exports billing records to Excel and supports local backups."
     ],
-    "source": "https://github.com/FALLEN-01/Billing_Software"
+    "source": "https://github.com/FALLEN-01/Billing_Software",
+    "cover": "./Asset/img/projects/salon-billing.webp"
   }
 ]

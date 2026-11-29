@@ -72,7 +72,12 @@ h1 span, h2 span, .wordmark span { color: var(--red) }
 .project-cover { overflow: hidden; isolation: isolate; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: clamp(204px, 24vw, 380px); padding: clamp(12px, 2vw, 27px); border: 1px solid #6b2931; background: radial-gradient(ellipse at 95% 8%, #70212b, #251318 50%, #131111 80%); transition: border-color .25s }
 .project-cover[data-category=Web] { background: radial-gradient(ellipse at 95% 13%, #653325, #281b18 50%, #151211 82%) }
 .project-cover[data-category=Hackathon], .project-cover[data-category=Game] { background: radial-gradient(ellipse at 95% 13%, #463048, #211827 50%, #131115 82%) }
-.project-cover img { width: 100%; height: 100%; position: absolute; z-index: -1; inset: 0; object-fit: cover; opacity: .4 }
+.project-cover[data-has-cover=true] { width: 100%; aspect-ratio: 4 / 3 }
+.project-cover img { width: 100%; height: 100%; position: absolute; z-index: -2; inset: 0; object-fit: cover; transition: transform .42s ease-out }
+.project-cover[data-has-cover=true]::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, #090909f2, #090909a6 20%, #09090900 54%), linear-gradient(180deg, #090909ad, #09090900 30%); pointer-events: none }
+.project-cover[data-has-cover=true] .eyebrow { color: #f1e8e3 }
+.project-cover[data-has-cover=true] .project-headline { font-size: clamp(23px, 2.5vw, 41px); text-shadow: 0 2px 12px #090909b3 }
+.project-card button:hover .project-cover img, .project-card button:focus-visible .project-cover img { transform: scale(1.04) }
 .project-card button:hover .project-cover { border-color: var(--red) }
 .project-headline { display: block; font-size: clamp(23px, 3.1vw, 52px); max-width: 90%; line-height: 1.04 }
 .project-arrow { position: absolute; right: 13px; top: 12px; color: var(--red) }
