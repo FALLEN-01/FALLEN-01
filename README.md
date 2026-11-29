@@ -1,96 +1,39 @@
-<h1 align="center">Hi 👋, I'm Jeffin Basil</h1>
-<h3 align="center">Enthusiast, builder, and lifelong learner — creating, experimenting, and sharing along the way.</h3>
+<h1 align="center">Hi, I'm Jeffin Basil 👋</h1>
 
-<br>
+<p align="center"><strong>Computer Science &amp; Engineering student specializing in AI</strong></p>
 
-<!-- CURRENTLY EXPLORING -->
-<h3 align="center">🌱 Currently Exploring</h3>
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="120">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg" width="48"/><br/>Vite
-      </td>
-      <td align="center" width="120">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/flutter/flutter-original.svg" width="48"/><br/>Flutter
-      </td>
-      <td align="center" width="120">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/godot/godot-original.svg" width="48"/><br/>Godot
-      </td>
-      <td align="center" width="120">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original.svg" width="48"/><br/>Go
-      </td>
-      <td align="center" width="120">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/r/r-original.svg" width="48"/><br/>R
-      </td>
-    </tr>
-  </table>
-</div>
-
-<br>
-
-<!-- SOCIAL MEDIA OFFICIAL ICONS -->
-<h3 align="center">Connect with Me</h3>
+<p align="center">Enthusiast, builder, and lifelong learner — creating, experimenting, and sharing along the way.</p>
 
 <p align="center">
-  <a href="https://linkedin.com/in/jeffin-basil" target="_blank">
-    <img src="https://img.icons8.com/fluency/48/linkedin.png" width="40"/>
-  </a>&nbsp;&nbsp;
-  <a href="https://instagram.com/jeff_clicks_75" target="_blank">
-    <img src="https://img.icons8.com/fluency/48/instagram-new.png" width="40"/>
-  </a>&nbsp;&nbsp;
-  <a href="https://pin.it/7s2yyXpLb" target="_blank">
-    <img src="https://img.icons8.com/fluency/48/pinterest.png" width="40"/>
-  </a>&nbsp;&nbsp;
-  <a href="mailto:jeffinbasil484@gmail.com">
-    <img src="https://img.icons8.com/fluency/48/gmail.png" width="40"/>
-  </a>
+  <a href="https://fallen-01.vercel.app"><strong>Portfolio</strong></a> ·
+  <a href="https://linkedin.com/in/jeffin-basil">LinkedIn</a> ·
+  <a href="mailto:jeffinbasil484@gmail.com">Email</a> ·
+  <a href="https://instagram.com/jeff_clicks_75">Instagram</a> ·
+  <a href="https://pin.it/7s2yyXpLb">Pinterest</a>
 </p>
 
-<br>
+I study at SCMS School of Engineering and Technology and build local AI tools, web applications, and mobile apps. At Beinex, I worked on local LLM and retrieval workflows and built Prism, a desktop app that cites the documents it searches. As the IEEE SSET Student Branch webmaster, I maintained the branch site and led the IEEE Cryptiq debugging contest.
 
-<h3 align="center">Languages &amp; Tools</h3>
+## Selected projects
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" width="48"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" width="48"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" width="48"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" width="48"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" width="48"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" width="48"/>
+| PRISM Retrieval Middleware | Event Ticketing System | Project Mnemosyne |
+| --- | --- | --- |
+| [![PRISM Retrieval Middleware cover](Asset/img/projects/prism-retrieval.webp)](https://github.com/FALLEN-01/Pre-Retrieval-Information-Signal-Middleware-PRISM) | [![Event Ticketing System cover](Asset/img/projects/event-ticketing.webp)](https://github.com/FALLEN-01/Event-Ticketing-System) | [![Project Mnemosyne cover](Asset/img/projects/mnemosyne.webp)](https://github.com/FALLEN-01/Project_Mnemosyne) |
+| Filter, deduplicate, and compress retrieved text before it reaches an LLM. | Verify payments, issue QR tickets, and check attendees in with a Flutter app. | A four-room browser escape game with terminal puzzles and team progress tracking. |
 
-  <!-- Extra Tools -->
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" width="48"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/flutter/flutter-original.svg" width="48"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/dart/dart-original.svg" width="48"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/r/r-original.svg" width="48"/>
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" width="48"/>
-</p>
+More work, including the Prism desktop app and the Conference Management Platform, is in [Selected Work](https://fallen-01.vercel.app/#work).
 
-<br>
+## What I work with
 
-<!-- TOP LANGUAGES — HORIZONTAL -->
-<h3 align="center">Top Languages</h3>
+- **AI and backend** · Python, FastAPI, Flask, local LLMs, and retrieval-augmented generation
+- **Web and mobile** · JavaScript, React, Vite, Tailwind CSS, Flutter, and Dart
+- **Data and tools** · MySQL, SQLite, ChromaDB, Git, and Linux
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="120">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" width="40"/><br/>Python
-      </td>
-      <td align="center" width="120">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" width="40"/><br/>Java
-      </td>
-      <td align="center" width="120">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg" width="40"/><br/>HTML
-      </td>
-      <td align="center" width="120">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" width="40"/><br/>C
-      </td>
-      <td align="center" width="120">
-        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" width="40"/><br/>MySQL
-      </td>
-    </tr>
-  </table>
-</div>
+**Currently exploring** · Vite, Flutter, Godot, Go, and R
+
+## Maintaining the portfolio
+
+- [Add, update, or reorder projects and thumbnails](docs/projects.md)
+- [Update the profile, résumé, and collaborator logos](docs/profile.md)
+- [Enable awards, the breakdown, or the reel](docs/hidden-sections.md)
+- [Instructions for AI-assisted edits](docs/AGENTS.md)
