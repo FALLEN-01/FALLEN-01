@@ -89,9 +89,26 @@ h1 span, h2 span, .wordmark span { color: var(--red) }
 .project-caption p, .muted { font-size: .8rem; color: var(--muted) }
 .dialog-content img, .dialog-content video { max-height: 55vh; margin-bottom: 14px; object-fit: contain }
 .placeholder-label { display: inline-block; width: fit-content; padding: 4px 7px; border: 1px dashed #a06268; color: var(--muted); font-size: .68rem; letter-spacing: .05em }
-.brand-section { display: flex; align-items: center; gap: 24px; padding: 25px var(--pad); border-bottom: 1px solid var(--line) }
-.brand-section ul { display: flex; flex-wrap: wrap; gap: 24px; list-style: none; padding: 0 }
-.brand-section img { max-height: 52px; width: 95px; object-fit: contain }
+.stack-section { padding: 16px var(--pad) 24px; border-bottom: 1px solid var(--line) }
+.stack-heading { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 10px }
+.stack-heading h2 { font-family: Manrope, sans-serif; font-weight: 800 }
+.stack-pause { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; color: var(--muted); font-size: .75rem }
+.stack-pause:hover, .stack-pause:focus-visible { color: var(--ink) }
+.stack-viewport { container-type: inline-size; overflow: hidden }
+.stack-viewport[data-animated=false] { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
+.stack-track { display: flex; width: max-content }
+.stack-list { display: flex; flex: none; justify-content: space-between; gap: 10px; min-width: 100cqi; margin: 0; padding: 0 10px 0 0; list-style: none }
+.stack-list li { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: #100e0f; color: var(--ink); font-size: .84rem; font-weight: 700; white-space: nowrap }
+.stack-viewport[data-animated=true] { mask-image: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent) }
+.stack-viewport[data-animated=true] .stack-track { animation: stack-scroll 36s linear infinite }
+.stack-viewport[data-paused=true] .stack-track { animation-play-state: paused }
+@media (hover: hover) { .stack-viewport:hover .stack-track { animation-play-state: paused } }
+@media (prefers-reduced-motion: reduce) {
+  .stack-viewport[data-animated=true] { overflow-x: auto; mask-image: none }
+  .stack-viewport[data-animated=true] .stack-track { animation: none }
+  .stack-viewport .stack-list[aria-hidden=true] { display: none }
+}
+@keyframes stack-scroll { to { transform: translateX(-50%) } }
 .recognition { padding: clamp(20px, 4vw, 55px); border: 1px solid #563339; background: #1b1012 }
 .awards-list { list-style: none; padding: 0 }
 .awards-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line) }

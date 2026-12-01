@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client'
 import { AnimatePresence, motion as Motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Download, Menu, Minus, Pause, Play, Plus, Search, X } from 'lucide-react'
 import projects from './data/projects.json'
-import brands from './data/brands.json'
 import SwarmBuild from './swarm.jsx'
 import './styles.css'
 
@@ -34,9 +33,12 @@ const certifications = [
   ['Forage Job Simulations', 'Deloitte Cyber, Deloitte Data Analytics, Tata iQ GenAI Data Analytics', '2025'],
 ]
 
+const languages = ['Python', 'JavaScript', 'Java', 'C', 'C++', 'Go', 'Dart', 'R']
+const frameworks = ['Flask', 'FastAPI', 'React', 'Vite', 'Tailwind CSS', 'Electron', 'Flutter']
+
 const skills = [
-  ['Languages', 'Python, JavaScript, Java, C, C++, Go, Dart, R'],
-  ['Frameworks and libraries', 'Flask, FastAPI, React, Vite, Tailwind CSS, Electron, Flutter'],
+  ['Languages', languages.join(', ')],
+  ['Frameworks and libraries', frameworks.join(', ')],
   ['AI and data', 'LLMs, RAG, Foundry Local, synthetic data, data analytics'],
   ['Databases and tools', 'MySQL, SQLite, REST APIs, Docker, Git, Microsoft Excel'],
   ['Systems', 'Windows, Linux, networking'],
@@ -76,6 +78,29 @@ function Reveal({ enabled, children }) {
   return <Motion.div initial={enabled ? { opacity: 0, y: 32 } : false}
     whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }}
     transition={{ duration: enabled ? 0.75 : 0, ease }}>{children}</Motion.div>
+}
+
+function TechStack({ animated }) {
+  const [paused, setPaused] = useState(false)
+  const chips = [...languages, ...frameworks].map(name => <li key={name}>{name}</li>)
+
+  return <section className="stack-section" aria-labelledby="stack-title">
+    <div className="stack-heading">
+      <h2 id="stack-title" className="eyebrow">Tech Stack</h2>
+      {animated && <button className="stack-pause" type="button" onClick={() => setPaused(value => !value)}
+        aria-label={paused ? 'Resume tech stack motion' : 'Pause tech stack motion'}>
+        {paused ? <Play size={14} /> : <Pause size={14} />}
+        {paused ? 'Resume' : 'Pause'}
+      </button>}
+    </div>
+    <div className="stack-viewport" role="group" data-animated={animated} data-paused={paused}
+      tabIndex={animated ? undefined : 0} aria-label="Languages and frameworks">
+      <div className="stack-track">
+        <ul className="stack-list">{chips}</ul>
+        {animated && <ul className="stack-list" aria-hidden="true">{chips}</ul>}
+      </div>
+    </div>
+  </section>
 }
 
 function ProjectDialog({ project, onClose }) {
@@ -205,10 +230,7 @@ function App() {
         </div>
       </section>
 
-      <div className="brand-section">
-        <p className="eyebrow">Collaborators</p>
-        {brands.length ? <ul>{brands.map(brand => <li key={brand.name}><img src={brand.image} alt={brand.name} /></li>)}</ul> : <span className="placeholder-label">Logos coming soon</span>}
-      </div>
+      <TechStack animated={animatePage} />
 
       {sectionVisibility.recognition && <section id="recognition" className="section" aria-labelledby="recognition-title">
         <Reveal enabled={animatePage}><div className="recognition">

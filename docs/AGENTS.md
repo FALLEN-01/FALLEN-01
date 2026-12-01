@@ -3,7 +3,7 @@
 ## Make content changes in the source files
 
 - Read [Project cards and thumbnails](projects.md) before adding, editing, reordering, or removing projects.
-- Read [Profile and shared content](profile.md) before changing the hero, résumé, experience, contact links, or collaborator logos.
+- Read [Profile and shared content](profile.md) before changing the hero, résumé, experience, contact links, or the tech stack.
 - Read [Enable or hide portfolio sections](hidden-sections.md) before changing section visibility.
 - For project text and media paths, edit `src/data/projects.json`. Keep titles unique and keep `stack` and `details` as arrays. Use `cover` for the thumbnail, `image` for a dialog screenshot, and `video` for a direct video file.
 - Add static media under `Asset/` and use paths relative to `index.html`, including the exact letter case. Use the established data files and flags for content updates.

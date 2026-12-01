@@ -7,7 +7,7 @@ Most profile copy lives in [src/app.jsx](../src/app.jsx). Use the table to find 
 | Name, role, location, and short introduction | The header wordmark and the `home` section in `src/app.jsx` |
 | About Me introduction | The `about` section in `src/app.jsx` |
 | Currently exploring | The `exploring` array of strings |
-| Technical skills | The `skills` array. Each row is `[label, description]`. |
+| Tech Stack and technical skills | Edit the `languages` and `frameworks` arrays to update both views. Edit the other rows in `skills` for additional skill categories. |
 | Work experience | The `experience` array. Each entry has `date`, `title`, `organization`, and `details`. |
 | Education and certifications | The `education` and `certifications` arrays. Each row is `[name, description, date]`. |
 | Contact links | The `contacts` array. Each row is `[label, visible text, URL]`. Email links use `mailto:`. |
@@ -27,20 +27,10 @@ An empty `portrait` shows the existing portrait placeholder.
 
 Replace [Asset/cv/Jeffin_Basil_Resume.pdf](../Asset/cv/Jeffin_Basil_Resume.pdf) to keep the current download link. If you change the filename, update the `resume` path in `src/app.jsx` and the fallback résumé link in the `<noscript>` block in `index.html`. Test the download locally.
 
-## Add a collaborator logo
+## Update the Tech Stack
 
-1. Place the logo under `Asset/svg/brand/`. You can create the folder if it is missing in a fresh checkout.
-2. Add an entry to [src/data/brands.json](../src/data/brands.json). The file currently starts as an empty array.
+Add, edit, or reorder names in the `languages` and `frameworks` arrays in `src/app.jsx`. The strip displays languages first, then frameworks and libraries. The same names appear in About Me.
 
-```json
-[
-  {
-    "name": "Example Collaborator",
-    "image": "./Asset/svg/brand/example.svg"
-  }
-]
-```
-
-The `name` is used as the image description. Keep it unique and match the filename exactly. An empty array shows the existing collaborator placeholder.
+Preview the strip on desktop and mobile. Check that Pause and Resume work and that you can scroll the list manually with Motion off.
 
 Use the [local preview](projects.md#preview-locally) to check your updates. For awards, comparison media, or the reel, see [Hidden sections](hidden-sections.md).
