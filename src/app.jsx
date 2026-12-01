@@ -127,7 +127,7 @@ function TechStack({ animated }) {
     return technologies.map(([name, file]) =>
       <li className="stack-logo" key={file}>
         <img src={`./Asset/svg/tech/${file}.svg`} alt={showAll || duplicate ? '' : name}
-          title={name} width="76" height="48" loading="lazy" draggable="false" />
+          title={name} width="150" height="60" loading="lazy" draggable="false" />
         {showAll && <span>{name}</span>}
       </li>,
     )
@@ -135,7 +135,7 @@ function TechStack({ animated }) {
 
   return <section className="stack-section" aria-labelledby="stack-title">
     <div className="stack-heading">
-      <h2 id="stack-title"><span>TOOLS I BUILD WITH</span><strong>TECH STACK</strong></h2>
+      <h3 id="stack-title"><span>TOOLS I BUILD WITH</span><strong>TECH STACK</strong></h3>
       <div className="stack-controls">
         <button className="stack-all" type="button" aria-expanded={showAll} aria-controls="stack-collection"
           onClick={() => setShowAll(value => !value)}>
@@ -291,9 +291,8 @@ function App() {
           })}</AnimatePresence>
           {visibleProjects.length === 0 && <p role="status" className="muted">No projects match your search.</p>}
         </div>
+        <Reveal enabled={animatePage}><TechStack animated={animatePage} /></Reveal>
       </section>
-
-      <TechStack animated={animatePage} />
 
       {sectionVisibility.recognition && <section id="recognition" className="section" aria-labelledby="recognition-title">
         <Reveal enabled={animatePage}><div className="recognition">
