@@ -29,8 +29,8 @@ Replace [Asset/cv/Jeffin_Basil_Resume.pdf](../Asset/cv/Jeffin_Basil_Resume.pdf) 
 
 ## Update the Tech Stack
 
-Add, edit, or reorder names in the `languages` and `frameworks` arrays in `src/app.jsx`. The strip displays languages first, then frameworks and libraries. The same names appear in About Me.
+Add, edit, or reorder names in the `languages` and `frameworks` arrays in `src/app.jsx`. Each entry is a pair such as `['React', 'react']`. The first value also appears in About Me. The second is the filename stem of a matching SVG in `Asset/svg/tech/`.
 
-Preview the strip on desktop and mobile. Check that Pause and Resume work and that you can scroll the list manually with Motion off.
+Preview the strip on desktop and mobile. Check that the arrows, Pause, and View All work. With Motion off, you can still scroll the rail or open the grid.
 
 Use the [local preview](projects.md#preview-locally) to check your updates. For awards, comparison media, or the reel, see [Hidden sections](hidden-sections.md).

@@ -1,7 +1,7 @@
 import { StrictMode, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { AnimatePresence, motion as Motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Download, Menu, Minus, Pause, Play, Plus, Search, X } from 'lucide-react'
+import { AnimatePresence, motion as Motion, useAnimationFrame, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Download, Menu, Minus, Pause, Play, Plus, Search, X } from 'lucide-react'
 import projects from './data/projects.json'
 import SwarmBuild from './swarm.jsx'
 import './styles.css'
@@ -33,12 +33,19 @@ const certifications = [
   ['Forage Job Simulations', 'Deloitte Cyber, Deloitte Data Analytics, Tata iQ GenAI Data Analytics', '2025'],
 ]
 
-const languages = ['Python', 'JavaScript', 'Java', 'C', 'C++', 'Go', 'Dart', 'R']
-const frameworks = ['Flask', 'FastAPI', 'React', 'Vite', 'Tailwind CSS', 'Electron', 'Flutter']
+const languages = [
+  ['Python', 'python'], ['JavaScript', 'javascript'], ['Java', 'java'], ['C', 'c'],
+  ['C++', 'cpp'], ['Go', 'go'], ['Dart', 'dart'], ['R', 'r'],
+]
+const frameworks = [
+  ['Flask', 'flask'], ['FastAPI', 'fastapi'], ['React', 'react'], ['Vite', 'vite'],
+  ['Tailwind CSS', 'tailwind'], ['Electron', 'electron'], ['Flutter', 'flutter'],
+]
+const technologies = [...languages, ...frameworks]
 
 const skills = [
-  ['Languages', languages.join(', ')],
-  ['Frameworks and libraries', frameworks.join(', ')],
+  ['Languages', languages.map(([name]) => name).join(', ')],
+  ['Frameworks and libraries', frameworks.map(([name]) => name).join(', ')],
   ['AI and data', 'LLMs, RAG, Foundry Local, synthetic data, data analytics'],
   ['Databases and tools', 'MySQL, SQLite, REST APIs, Docker, Git, Microsoft Excel'],
   ['Systems', 'Windows, Linux, networking'],
@@ -81,25 +88,81 @@ function Reveal({ enabled, children }) {
 }
 
 function TechStack({ animated }) {
+  const viewport = useRef(null)
+  const firstGroup = useRef(null)
+  const loopWidth = useRef(0)
+  const fractionalScroll = useRef(0)
+  const inView = useInView(viewport)
   const [paused, setPaused] = useState(false)
-  const chips = [...languages, ...frameworks].map(name => <li key={name}>{name}</li>)
+  const [interacting, setInteracting] = useState(false)
+  const [showAll, setShowAll] = useState(false)
+
+  useEffect(() => {
+    const group = firstGroup.current
+    if (!group) return
+    function measure() { loopWidth.current = group.getBoundingClientRect().width }
+    const observer = new ResizeObserver(measure)
+    observer.observe(group)
+    measure()
+    return () => observer.disconnect()
+  }, [showAll])
+
+  useAnimationFrame((_, delta) => {
+    const element = viewport.current
+    if (!animated || !inView || paused || interacting || showAll || !element || !loopWidth.current) return
+    fractionalScroll.current += Math.min(delta, 40) * 0.038
+    const distance = Math.floor(fractionalScroll.current)
+    fractionalScroll.current -= distance
+    if (distance) element.scrollLeft = (element.scrollLeft + distance) % loopWidth.current
+  })
+
+  function move(direction) {
+    const element = viewport.current
+    if (!element) return
+    setPaused(true)
+    element.scrollBy({ left: direction * element.clientWidth * 0.7, behavior: animated ? 'smooth' : 'instant' })
+  }
+
+  function renderLogos(duplicate = false) {
+    return technologies.map(([name, file]) =>
+      <li className="stack-logo" key={file}>
+        <img src={`./Asset/svg/tech/${file}.svg`} alt={showAll || duplicate ? '' : name}
+          title={name} width="76" height="48" loading="lazy" draggable="false" />
+        {showAll && <span>{name}</span>}
+      </li>,
+    )
+  }
 
   return <section className="stack-section" aria-labelledby="stack-title">
     <div className="stack-heading">
-      <h2 id="stack-title" className="eyebrow">Tech Stack</h2>
-      {animated && <button className="stack-pause" type="button" onClick={() => setPaused(value => !value)}
-        aria-label={paused ? 'Resume tech stack motion' : 'Pause tech stack motion'}>
-        {paused ? <Play size={14} /> : <Pause size={14} />}
-        {paused ? 'Resume' : 'Pause'}
-      </button>}
-    </div>
-    <div className="stack-viewport" role="group" data-animated={animated} data-paused={paused}
-      tabIndex={animated ? undefined : 0} aria-label="Languages and frameworks">
-      <div className="stack-track">
-        <ul className="stack-list">{chips}</ul>
-        {animated && <ul className="stack-list" aria-hidden="true">{chips}</ul>}
+      <h2 id="stack-title"><span>TOOLS I BUILD WITH</span><strong>TECH STACK</strong></h2>
+      <div className="stack-controls">
+        <button className="stack-all" type="button" aria-expanded={showAll} aria-controls="stack-collection"
+          onClick={() => setShowAll(value => !value)}>
+          {showAll ? 'Show rail' : `View all (${technologies.length})`}
+          {showAll ? <Minus size={14} /> : <Plus size={14} />}
+        </button>
+        {!showAll && <>
+          {animated && <button className="icon-button" type="button"
+            aria-label={paused ? 'Resume logo motion' : 'Pause logo motion'} onClick={() => setPaused(value => !value)}>
+            {paused ? <Play size={14} /> : <Pause size={14} />}
+          </button>}
+          <button className="icon-button" type="button" onClick={() => move(-1)} aria-label="Previous logos"><ChevronLeft size={17} /></button>
+          <button className="icon-button" type="button" onClick={() => move(1)} aria-label="Next logos"><ChevronRight size={17} /></button>
+        </>}
       </div>
     </div>
+    {showAll ? <ul id="stack-collection" className="stack-full-grid">{renderLogos()}</ul> :
+      <div id="stack-collection" className="stack-viewport" ref={viewport} tabIndex={0}
+        role="region" aria-label="Languages and frameworks"
+        onPointerEnter={event => { if (event.pointerType === 'mouse') setInteracting(true) }}
+        onPointerLeave={() => setInteracting(false)} onPointerDown={() => setPaused(true)}
+        onFocus={() => setInteracting(true)} onBlur={() => setInteracting(false)}>
+        <div className="stack-rail">
+          <ul className="stack-set" ref={firstGroup}>{renderLogos()}</ul>
+          {animated && <ul className="stack-set" aria-hidden="true">{renderLogos(true)}</ul>}
+        </div>
+      </div>}
   </section>
 }
 
