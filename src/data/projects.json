@@ -17,6 +17,7 @@
       "Designed the Electron shell and local model management.",
       "Built the retrieval pipeline from document ingestion and embeddings to ChromaDB retrieval and cited answers."
     ],
+    "source": "https://github.com/FALLEN-01/internship",
     "cover": "./Asset/img/projects/prism.webp"
   },
   {
@@ -37,6 +38,7 @@
       "Integrated REST APIs and protected routes for three user roles.",
       "Built a responsive PDF submission workflow with drag-and-drop, validation, and live preview."
     ],
+    "source": "https://github.com/FALLEN-01/BTF_Project",
     "cover": "./Asset/img/projects/conference.webp"
   },
   {
@@ -52,6 +54,7 @@
     "image": "",
     "video": "",
     "details": [],
+    "source": "https://github.com/FALLEN-01/vanguard",
     "cover": "./Asset/img/projects/scrampad.webp"
   },
   {
