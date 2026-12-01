@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { AnimatePresence, motion as Motion, useAnimationFrame, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight, Download, Menu, Minus, Pause, Play, Plus, Search, X } from 'lucide-react'
 import projects from './data/projects.json'
+import updates from './data/updates.json'
 import SwarmBuild from './swarm.jsx'
 import './styles.css'
 
@@ -76,9 +77,17 @@ const media = {
 }
 
 // Enable these when their content is ready to publish.
-const sectionVisibility = { recognition: false, breakdown: false, reel: false }
+const sectionVisibility = { recognition: false, breakdown: false, reel: false, updates: true }
 
-const nav = [['work', 'Work'], ['about', 'About'], ['experience', 'Experience'], ['contact', 'Contact']]
+const showUpdates = sectionVisibility.updates && updates.length > 0
+const nav = [
+  ['work', 'Work'],
+  ...(showUpdates ? [['updates', 'Updates']] : []),
+  ['about', 'About'],
+  ['experience', 'Experience'],
+  ['contact', 'Contact'],
+]
+const updateDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 const categories = ['All', ...new Set(projects.map(project => project.category))]
 const ease = [0.22, 1, 0.36, 1]
 const resume = './Asset/cv/Jeffin_Basil_Resume.pdf'
@@ -317,6 +326,23 @@ function App() {
             <div className="comparison" style={{ '--split': comparison + '%' }}><img src={media.breakdownAfter} alt="After" /><img src={media.breakdownBefore} alt="Before" /></div>
             <label>Before / After <input type="range" min="0" max="100" value={comparison} onChange={event => setComparison(Number(event.target.value))} /></label>
           </div> : <div className="breakdown placeholder-frame"><span className="placeholder-label">Before and after media coming soon</span></div>}
+        </Reveal>
+      </section>}
+
+      {showUpdates && <section id="updates" className="section" aria-labelledby="updates-title">
+        <Reveal enabled={animatePage}>
+          <SectionHeading id="updates-title" label="From my work" title="UPDATES" />
+          <div className="updates-grid">
+            {updates.map(update => <article className="update-card" key={update.title}>
+              <time className="eyebrow" dateTime={update.date}>{updateDate.format(new Date(update.date))}</time>
+              <h3>{update.title}</h3>
+              <p>{update.summary}</p>
+              {update.href && <a className="resume-link update-link" href={update.href} target="_blank" rel="noopener noreferrer"
+                aria-label={(update.linkLabel || 'Read more') + ': ' + update.title}>
+                {update.linkLabel || 'Read more'} <ArrowUpRight size={16} />
+              </a>}
+            </article>)}
+          </div>
         </Reveal>
       </section>}
 
