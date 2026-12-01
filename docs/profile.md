@@ -8,7 +8,7 @@ Most profile copy lives in [src/app.jsx](../src/app.jsx). Use the table to find 
 | About Me introduction | The `about` section in `src/app.jsx` |
 | Currently exploring | The `exploring` array of strings |
 | Tech Stack and technical skills | Edit the `languages` and `frameworks` arrays to update both views. Edit the other rows in `skills` for additional skill categories. |
-| Work experience | The `experience` array. Each entry has `date`, `title`, `organization`, and `details`. |
+| Work experience | The `experience` array. Each entry has `date`, `title`, `organization`, and a `details` array. Each item in that array renders as one bullet. |
 | Education and certifications | The `education` and `certifications` arrays. Each row is `[name, description, date]`. |
 | Contact links | The `contacts` array. Each row is `[label, visible text, URL]`. Email links use `mailto:`. |
 | Footer attribution | The footer in `src/app.jsx` |
@@ -33,4 +33,4 @@ Add, edit, or reorder names in the `languages` and `frameworks` arrays in `src/a
 
 Preview the strip on desktop and mobile. Check that the arrows, Pause, and View All work. With Motion off, you can still scroll the rail or open the grid.
 
-Use the [local preview](projects.md#preview-locally) to check your updates. For awards, comparison media, or the reel, see [Hidden sections](hidden-sections.md).
+Use the [local preview](projects.md#preview-locally) to check your updates. For Updates, awards, comparison media, or the reel, see [Section visibility](hidden-sections.md).

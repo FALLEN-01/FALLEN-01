@@ -14,7 +14,6 @@ Edit [src/data/projects.json](../src/data/projects.json). Each entry creates one
   "title": "Example Project",
   "category": "Web",
   "year": "2026",
-  "headline": "A short line for the cover.",
   "summary": "Describe what the project does and what you built.",
   "stack": ["React", "FastAPI"],
   "details": ["Add one specific contribution or feature."],
@@ -27,15 +26,15 @@ Edit [src/data/projects.json](../src/data/projects.json). Each entry creates one
 
 | Field | Where it appears |
 | --- | --- |
-| `title` | Card caption and dialog heading |
+| `title` | Thumbnail, card caption, and dialog heading |
 | `category`, `year` | Card label. New categories automatically get a filter. |
-| `headline` | Short text over the cover |
-| `summary`, `details` | Dialog description and bullet points. Use `[]` if you have no details. |
+| `summary` | Short description on the thumbnail and in the popup |
+| `details` | Popup bullet points. Use `[]` when there are no additional details. |
 | `stack` | Card caption and dialog tags. Search matches the title, category, and stack. |
 | `cover` | Thumbnail. Put illustration or cover art here. |
 | `image` | Optional screenshot or still in the dialog. It also serves as the thumbnail when `cover` is empty. |
 | `video` | Optional video in the dialog. When set, it takes precedence over `image` in the dialog. Use a direct video path such as an MP4. |
-| `source` | Optional GitHub repository link. Omit the field for a project whose repository you want to keep private. |
+| `source` | Optional GitHub repository link. Omit the field if you do not want to share the repository URL. A private repository still requires GitHub access. |
 
 Use browser paths relative to the root [index.html](../index.html), such as `./Asset/img/projects/my-cover.webp`. Match the capitalization of `Asset` and the filename.
 

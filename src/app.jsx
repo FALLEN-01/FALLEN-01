@@ -334,13 +334,18 @@ function App() {
           <SectionHeading id="updates-title" label="From my work" title="UPDATES" />
           <div className="updates-grid">
             {updates.map(update => <article className="update-card" key={update.title}>
-              <time className="eyebrow" dateTime={update.date}>{updateDate.format(new Date(update.date))}</time>
-              <h3>{update.title}</h3>
-              <p>{update.summary}</p>
-              {update.href && <a className="resume-link update-link" href={update.href} target="_blank" rel="noopener noreferrer"
-                aria-label={(update.linkLabel || 'Read more') + ': ' + update.title}>
-                {update.linkLabel || 'Read more'} <ArrowUpRight size={16} />
-              </a>}
+              {update.thumbnail && <div className="update-thumbnail">
+                <img src={update.thumbnail} alt={update.thumbnailAlt || ''} loading="lazy" decoding="async" />
+              </div>}
+              <div className="update-copy">
+                <time className="eyebrow" dateTime={update.date}>{updateDate.format(new Date(update.date))}</time>
+                <h3>{update.title}</h3>
+                <p>{update.summary}</p>
+                {update.href && <a className="resume-link update-link" href={update.href} target="_blank" rel="noopener noreferrer"
+                  aria-label={(update.linkLabel || 'Read more') + ': ' + update.title}>
+                  {update.linkLabel || 'Read more'} <ArrowUpRight size={16} />
+                </a>}
+              </div>
             </article>)}
           </div>
         </Reveal>

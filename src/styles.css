@@ -137,7 +137,15 @@ h1 span, h2 span, .wordmark span { color: var(--red) }
 .comparison img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 .comparison img:last-child { clip-path: inset(0 calc(100% - var(--split)) 0 0) }
 .updates-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
-.update-card { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(18px, 3vw, 35px); border: 1px solid var(--line); background: #151111 }
+.update-card { min-width: 0; display: grid; border: 1px solid var(--line); background: #151111 }
+.update-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(18px, 2.3vw, 35px) }
+.update-thumbnail { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line) }
+.update-thumbnail img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42% }
+@media (min-width: 1050px) {
+  .update-card:has(.update-thumbnail) { grid-template-columns: minmax(0, 1fr) minmax(0, 36%); grid-template-areas: "copy photo" }
+  .update-card:has(.update-thumbnail) .update-copy { grid-area: copy }
+  .update-thumbnail { grid-area: photo; aspect-ratio: auto; border-bottom: 0; border-left: 1px solid var(--line) }
+}
 .update-card h3 { margin-top: 9px; font-size: clamp(1.1rem, 2vw, 1.55rem); line-height: 1.25 }
 .update-card p { margin-block: 10px 14px; color: var(--muted); font-size: .9rem; max-width: 62ch }
 .update-link { margin-top: auto }

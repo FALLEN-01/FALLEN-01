@@ -4,27 +4,31 @@
     "date": "2026-06-05",
     "summary": "After competing twice, I returned as an organizer, co-wrote the debugging challenges, and led a state-level competition with 17 teams.",
     "href": "https://www.linkedin.com/posts/jeffin-basil_ieee-ieeesset-ieeecomputersociety-ugcPost-7466448580430536704-AA-d/",
-    "linkLabel": "Read on LinkedIn"
+    "linkLabel": "Read on LinkedIn",
+    "thumbnail": "./Asset/img/updates/ieee-cryptiq.jpg"
   },
   {
     "title": "Pitching a Smart Water Monitoring System",
     "date": "2026-06-04",
     "summary": "Team Vanguard’s campus pitch earned us a spot at the Agrinext cluster hackathon. It was my first time presenting an idea and defending it in front of judges.",
     "href": "https://www.linkedin.com/posts/jeffin-basil_innovation-hackathon-iedc-ugcPost-7466421561080836097-77mx/",
-    "linkLabel": "Read on LinkedIn"
+    "linkLabel": "Read on LinkedIn",
+    "thumbnail": "./Asset/img/updates/smart-water-monitoring.jpg"
   },
   {
     "title": "24 Hours at IEEEXtreme 19.0",
     "date": "2026-06-03",
     "summary": "My teammate and I spent a full day solving programming problems as Team XIII. The toughest problems taught me when to step away and come back with a fresh approach.",
     "href": "https://www.linkedin.com/posts/jeffin-basil_ieeextreme-ieee-competitiveprogramming-share-7466413757414666240-sHmY/",
-    "linkLabel": "Read on LinkedIn"
+    "linkLabel": "Read on LinkedIn",
+    "thumbnail": "./Asset/img/updates/ieeextreme.jpg"
   },
   {
     "title": "Building ScramPad at Useless Projects 2.0",
     "date": "2026-06-02",
     "summary": "We built a text editor overnight at TinkerHub SSET that punishes fast typing and idle time. The goal was to make productivity harder for fun.",
     "href": "https://www.linkedin.com/posts/jeffin-basil_uselessprojects-tinkerhub-tinkerhubsset-ugcPost-7466409791859535872-oL0W/",
-    "linkLabel": "Read on LinkedIn"
+    "linkLabel": "Read on LinkedIn",
+    "thumbnail": "./Asset/img/updates/scrampad.jpg"
   }
 ]
