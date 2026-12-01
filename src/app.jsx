@@ -282,7 +282,10 @@ function App() {
                     <span className="project-cover-scrim" aria-hidden="true" />
                   </>}
                   <span className="eyebrow">{item.category} / {item.year}</span>
-                  <span className="project-headline">{item.headline}</span>
+                  <span className="project-thumbnail-copy">
+                    <span className="project-thumbnail-title">{item.title}</span>
+                    <span className="project-thumbnail-summary">{item.summary}</span>
+                  </span>
                   <span className="project-arrow"><ArrowUpRight size={21} /></span>
                 </div>
                 <div className="project-caption"><span className="display">{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.stack.join(' · ')}</p></div></div>
