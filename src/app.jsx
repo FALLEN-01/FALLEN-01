@@ -11,13 +11,19 @@ const experience = [
     date: 'Jun–Jul 2026',
     title: 'AI Specialist Trainee',
     organization: 'Beinex · Kochi, Kerala · Hybrid',
-    details: 'Worked on local LLM and retrieval-augmented generation workflows using Microsoft Foundry Local. Built Prism, an Electron desktop app for document search and chat.',
+    details: [
+      'Worked on local LLM and retrieval-augmented generation workflows using Microsoft Foundry Local.',
+      'Built Prism, an Electron desktop app for document search and chat.',
+    ],
   },
   {
     date: 'Mar 2025–Jun 2026',
     title: 'Webmaster',
     organization: 'IEEE SSET Student Branch · Kochi, Kerala',
-    details: 'Maintained the branch website and handled technical updates. Led IEEE Cryptiq, a state-level debugging contest with 17 teams, and authored its challenges.',
+    details: [
+      'Maintained the branch website and handled technical updates.',
+      'Led IEEE Cryptiq, a state-level debugging contest with 17 teams, and authored its challenges.',
+    ],
   },
 ]
 
@@ -330,7 +336,9 @@ function App() {
             <button type="button" aria-expanded={expandedRole === index} aria-controls={'role-' + index} onClick={() => setExpandedRole(expandedRole === index ? null : index)}>
               <span className="role-date">{role.date}</span><span><strong>{role.title}</strong><small>{role.organization}</small></span>{expandedRole === index ? <Minus size={20} /> : <Plus size={20} />}
             </button>
-            <p id={'role-' + index} hidden={expandedRole !== index}>{role.details}</p>
+            <ul className="experience-details" id={'role-' + index} hidden={expandedRole !== index}>
+              {role.details.map(detail => <li key={detail}>{detail}</li>)}
+            </ul>
           </div>)}</div>
           <div className="about-grid credentials">{[['Education', education], ['Certifications', certifications]].map(([label, entries]) => <div key={label}><h3>{label}</h3><ul>{entries.map(([name, description, date]) => <li key={name + date}><div><strong>{name}</strong><p>{description}</p></div><span>{date}</span></li>)}</ul></div>)}</div>
         </Reveal>

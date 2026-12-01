@@ -151,7 +151,8 @@ h1 span, h2 span, .wordmark span { color: var(--red) }
 .experience-row button { width: 100%; min-height: 60px; display: grid; align-items: center; grid-template-columns: 170px 1fr auto; gap: 15px; padding: 14px 0; text-align: left }
 .experience-row button svg, .contact-grid svg, .footer svg { color: var(--red) }
 .role-date, .experience-row small { display: block; color: var(--muted); font-size: .83rem }
-.experience-row > p { padding: 0 10% 16px 185px; color: var(--muted) }
+.experience-details { padding: 0 10% 16px calc(185px + 1.15em); color: var(--muted) }
+.experience-details li + li { margin-top: 4px }
 .credentials { margin-top: 36px }
 .credentials ul { list-style: none; padding: 0; margin-top: 8px }
 .credentials li { display: grid; grid-template-columns: 1fr auto; gap: 14px; font-size: .86rem; padding: 12px 0; border-top: 1px solid var(--line) }
@@ -195,7 +196,7 @@ dialog::backdrop { background: #000c }
   .project-grid, .about-grid, .contact-grid { grid-template-columns: minmax(0, 1fr) }
   .experience-row button { grid-template-columns: 1fr auto; gap: 2px 10px }
   .role-date { grid-column: 1 / -1 }
-  .experience-row > p { padding-left: 0 }
+  .experience-details { padding-left: 1.15em }
 }
 :root[data-motion=off] { scroll-behavior: auto }
 :root[data-motion=off] *, :root[data-motion=off] *::before, :root[data-motion=off] *::after { transition-duration: .01ms !important }
